@@ -2,9 +2,8 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace HSJLib
+namespace HSKlib;
+
+internal class Member
 {
-    internal class Member
-    {
-    }
 }

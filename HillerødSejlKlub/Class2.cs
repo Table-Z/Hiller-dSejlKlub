@@ -2,9 +2,8 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace HSJLib
+namespace HSKlib;
+
+public class Class2
 {
-    public class Class2
-    {
-    }
 }
