@@ -1,3 +1,4 @@
 <Solution>
   <Project Path="HillerødSejlKlub/HSKlib.csproj" />
+  <Project Path="HSKApp/HSKApp.csproj" Id="2320f5e8-80e2-4c2c-a798-ec5cd3e9ebea" />
 </Solution>
