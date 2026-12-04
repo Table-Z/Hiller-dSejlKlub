@@ -7,4 +7,8 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\HillerødSejlKlub\HSKlib.csproj" />
+  </ItemGroup>
+
 </Project>
