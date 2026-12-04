@@ -28,19 +28,9 @@ public class SailBoat : Boat
         SailBoatType = SailBoatType;
     }
 
-    public string PrintSailBoatType()
-    {
-        string result = SailBoatType switch
-        {
-            SailBoatType.OptimistJolle => "Optimist Jolle",
-            _ => ""
-        };
-        return result;
-    }
-
     public override string ToString()
     {
-        return $"{Id} {Name}, {Model}, {HullMaterial}, {BuildYear}, {PrintSailBoatType}, {WINNo}, " +
+        return $"{Id} {Name}, {Model}, {HullMaterial}, {BuildYear}, {SailBoatType}, {SailNo}, {WIN}, " +
                $"{Size}, {RequireCOC}, {AgeRequirement}, {SailBoatType}";
     }
 }

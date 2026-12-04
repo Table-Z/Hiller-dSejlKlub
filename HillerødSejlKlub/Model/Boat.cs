@@ -1,4 +1,5 @@
-﻿using System;
+﻿using HSKlib.Exceptions;
+using System;
 using System.Collections.Generic;
 using System.Security.Cryptography.X509Certificates;
 using System.Text;
@@ -7,35 +8,153 @@ namespace HSKlib.Model;
 
 public abstract class Boat
 {
-    private int _isAvailable;
+    private static int nextId = 1;
+
+    private readonly bool _isAvailable;
     private string _sailNo;
     private string _buildYear;
-    private string _winNo;
-    private static int nextId = 1;
+    private string _win;
+    private int _size;
+    private int _ageRequirement;
+    private string _model;
+    private string _hullMaterial;
+    private string _name;
+
     public int Id { get; }
-    public string Model { get; set; }
-    public string HullMaterial { get; set; }
-    public string Name { get; set; }
+    public bool RequireCOC { get; set; }
+
+    //Model must have a value
+    public string Model
+    {
+        get { return _model; }
+        set
+        {
+            if (!string.IsNullOrEmpty(value))
+            {
+                _model = value;
+            }
+            else throw new BoatRegistrationException("The boat must have a model!");
+        }
+    }
+    //Hull material must have a value
+    public string HullMaterial
+    {
+        get { return _hullMaterial; }
+        set
+        {
+            if (!string.IsNullOrEmpty(value))
+            {
+                _hullMaterial = value;
+            }
+            else throw new BoatRegistrationException("The boat must have a hull material!");
+        }
+    }
+    //Name must have a value
+    public string Name
+    {
+        get { return _name; }
+        set
+        {
+            if (!string.IsNullOrEmpty(value))
+            {
+                _name = value;
+            }
+            else throw new BoatRegistrationException("The boat must have a name!");
+        }
+    }
+
+    //Build Year must contain 4 numbers
     public string BuildYear
     {
         get { return _buildYear; }
-        set { }
+        set
+        {
+            if (value.Length == 4)
+            {
+                char[] array = value.ToCharArray();
+                if (char.IsNumber(array[0]) && char.IsNumber(array[1]) && char.IsNumber(array[2]) && char.IsNumber(array[3]))
+                {
+                    _buildYear = value;
+                }
+                else throw new BoatRegistrationException("Build year must be numbers!");
+            }
+            else throw new BoatRegistrationException("Must be 4 characters long!");
+
+
+        }
     }
+    //Sailnumber must contain 3 letters followed by 4 numbers. Format: ABC1234
     public string SailNo
     {
         get { return _sailNo; }
-        set { }
-
+        set
+        {
+            if (value.Length == 7)
+            {
+                char[] array = value.ToCharArray();
+                if (char.IsLetter(array[0]) && char.IsLetter(array[1]) && char.IsLetter(array[2]))
+                {
+                    if (char.IsNumber(array[3]) && char.IsNumber(array[4]) && char.IsNumber(array[5]) && char.IsNumber(array[6]))
+                    {
+                        _sailNo = value;
+                    }
+                    else throw new BoatRegistrationException("Last 4 characters of the sailnumber must be numbers! Format: ABC1234");
+                }
+                else throw new BoatRegistrationException("First 3 characters of the sailnumber must be letters! Format: ABC1234");
+            }
+            else throw new BoatRegistrationException("Sailnumber must be exactly 7 characters long! Format: ABC1234");
+        }
     }
-    public string WINNo
+    //WIN(Watercraft Idententification Number), must contain 5 letters, followed by 5 numbers, followed by 1 letter followed by 3 numbers.
+    //Format: ABABC12345A112
+    public string WIN
     {
-        get { return _winNo; }
+        get { return _win; }
+        set
+        {
+            if (value.Length == 14)
+            {
+                char[] array = value.ToCharArray();
+                if (char.IsLetter(array[0]) && char.IsLetter(array[1]) && char.IsLetter(array[2]) && char.IsLetter(array[3]) && char.IsLetter(array[4]) &&
+                    char.IsNumber(array[5]) && char.IsNumber(array[6]) && char.IsNumber(array[7]) && char.IsNumber(array[8]) && char.IsNumber(array[9]) &&
+                    char.IsLetter(array[10]) && char.IsNumber(array[11]) && char.IsNumber(array[12]) && char.IsNumber(array[13]))
+                {
+                    _win = value;
+                }
+                else throw new BoatRegistrationException("Incorrect format. Format is : ABABC12345A112");
+            }
+            else throw new BoatRegistrationException("WIN must be exactly 14 characters long! Format: ABABC12345A112");
+        }
+    }
+    //Size of ship must be greater than 0.
+    public int Size
+    {
+        get { return _size; }
+        set
+        {
+            if (Size > 0)
+            {
+                _size = value;
+            }
+            else throw new BoatRegistrationException("Must be greater than 0!");
+        }
 
     }
-    public int Size { get; set; }
-    public bool RequireCOC { get; set; }
-    public int AgeRequirement { get; set; }
-    public int IsAvailable
+    //Age requirement must be greater than 0.
+    public int AgeRequirement
+    {
+        get { return _ageRequirement; }
+        set
+        {
+            if (Size > 0)
+            {
+                _ageRequirement = value;
+            }
+            else throw new BoatRegistrationException("Must be greater than 0!");
+        }
+    }
+    //Checks whether it is booked or there is a repair that makes it unable to sail
+    public bool IsAvailable
     {
         get { return _isAvailable; }
     }
@@ -51,7 +170,7 @@ public abstract class Boat
         Name = name;
         BuildYear = buildYear;
         SailNo = sailNumber;
-        WINNo = winNo;
+        WIN = winNo;
         Size = size;
         RequireCOC = requireCOC;
         AgeRequirement = ageRequirement;
