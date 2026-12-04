@@ -2,8 +2,8 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace HSKlib.Exception;
+namespace HSKlib.Exceptions;
 
-public class BoatRegistrationException
+public class BoatRegistrationException : Exception
 {
 }
