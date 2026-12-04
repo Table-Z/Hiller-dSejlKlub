@@ -9,6 +9,8 @@ namespace HSKlib.Model
     public class Event : Post
     {
         private DateTime _eventDate;
+
+        //Checks if the date is in the past
         public DateTime EventDate 
         { get; 
             set
@@ -21,22 +23,19 @@ namespace HSKlib.Model
             } 
         }
 
-        //Can't add link with Dictionary<Member> yet
-        //public Dictionary<Member> Participants { get; set; }
+        //Not sure if its right
+        public Dictionary<int, Member> Participants { get; set; }
 
         
         public Event (DateTime eventDate, DateTime creationDate, string title, string description, string imagePath) : base (creationDate, title, description, imagePath)
         {
             EventDate = eventDate;
-            //Can't add link with Dictionary<Member> yet
-            //Participants = participants;
-
         }
 
         //ToString Method
         public override string ToString()
         {
-            return $"Event:\n|Date of event: {EventDate}\n|Date of Creation: {CreationDate}\n|Title: {Title}\n|Description: {Description}\n|Image: {ImagePath}\n";
+            return $"Event:\n|Date of event: {EventDate}\n|Date of Creation: {CreationDate}\n|Title: {Title}\n|Description: {Description}\n|Participants: {Participants}\n|Image: {ImagePath}\n";
         }
     }
 }
