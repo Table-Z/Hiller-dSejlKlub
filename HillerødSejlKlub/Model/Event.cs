@@ -11,7 +11,7 @@ namespace HSKlib.Model
         public DateTime EventDate { get; set; }
 
         //Can't add link with List<Member> yet
-        //public List<Member> Participants { get; set; }
+        //public Dictionary<Member> Participants { get; set; }
 
         
         public Event (DateTime eventDate, DateTime creationDate, string title, string description, string imagePath) : base (creationDate, title, description, imagePath)
