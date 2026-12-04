@@ -9,10 +9,16 @@ namespace HSKlib.Repository
 {
     public class MemberRepository 
     {
-        private Dictionary<int, Member> _memberRepo = new Dictionary<int, Member>();
+        private Dictionary<int, Member> _memberRepo;
 
-        public void Create(Member member)
+
+        public MemberRepository()
         {
+           _memberRepo = new Dictionary<int, Member>();
+        }
+
+        public void Add(Member member)
+        {   
             _memberRepo.Add(member.Id, member);
         }
 
@@ -26,10 +32,15 @@ namespace HSKlib.Repository
             _memberRepo.Remove(id);
             _memberRepo.Add(member.Id, member);
         }
-
+        
+        
         public Member Get(int id)
         {
-            return _memberRepo[id];
+            if (_memberRepo.ContainsKey(id))
+            {
+                return _memberRepo[id];
+            }
+            return null;
         }
         
     }
