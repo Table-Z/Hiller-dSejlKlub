@@ -16,12 +16,21 @@ namespace HSKlib.Repository
             _memberRepo.Add(member.Id, member);
         }
 
-        public void Delete(int id)
+        public void Delete(int id) 
         {
             _memberRepo.Remove(id);
         }
 
+        public void Update(int id, Member member)
+        {
+            _memberRepo.Remove(id);
+            _memberRepo.Add(member.Id, member);
+        }
 
+        public Member Get(int id)
+        {
+            return _memberRepo[id];
+        }
         
     }
 }
