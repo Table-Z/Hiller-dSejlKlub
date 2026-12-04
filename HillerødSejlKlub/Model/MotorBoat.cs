@@ -26,7 +26,7 @@ public class MotorBoat : Boat
     }
     public override string ToString()
     {
-        return $"{Id} {Name}, {Model}, {HullMaterial}, {BuildYear}, {SailNumber}, {WINNo}, " +
+        return $"{Id} {Name}, {Model}, {HullMaterial}, {BuildYear}, {SailNo}, {WIN}, " +
                $"{Size}, {RequireCOC}, {AgeRequirement}, {MotorBoatType}, {MotorInformation}";
     }
 }

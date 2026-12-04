@@ -3,9 +3,9 @@ using HSKlib.Model;
 
 namespace HSKlib.Repository;
 
-public class BoatRepository : IRepository
+public class BoatRepository
 {
-    public Dictionary<int, Boat> BoatRepo { get; set; }
+    public Dictionary<int, Boat> BoatRepo { get; }
 
     public BoatRepository()
     {
@@ -16,18 +16,17 @@ public class BoatRepository : IRepository
     {
         BoatRepo.Add(boat.Id, boat);
     }
-    public void Remove(int id)
+    public void Delete(int id)
     {
         BoatRepo.Remove(id);
     }
-
-    public void Create()
+    public void Update(int id, Boat boat)
     {
-        throw new NotImplementedException();
+        BoatRepo.Remove(id);
+        BoatRepo.Add(boat.Id, boat);
     }
-
-    public void Update(int id)
+    public Boat Get(int id)
     {
-        throw new NotImplementedException();
+        return BoatRepo[id];
     }
 }
