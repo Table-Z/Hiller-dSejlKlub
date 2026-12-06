@@ -17,7 +17,7 @@ namespace HSKlib.Repository
            _memberRepo = new Dictionary<int, Member>();
         }
 
-        public void Add(Member member)
+        public void Create(Member member)
         {   
             _memberRepo.Add(member.Id, member);
         }

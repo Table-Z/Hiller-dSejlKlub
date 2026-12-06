@@ -124,7 +124,7 @@ namespace HSKlib.Model
 
         public override string ToString()
         {
-            return $"{Id}, {FirstName}, {LastName}, {Age}, {Address}, {PhoneNo}, {Mail}, {COC}";
+            return $"Member: {Id}, {FirstName}, {LastName}, {Age}, {Address}, {PhoneNo}, {Mail}, {COC}";
         }
 
 
