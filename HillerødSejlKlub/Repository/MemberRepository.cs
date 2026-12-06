@@ -27,21 +27,31 @@ namespace HSKlib.Repository
             _memberRepo.Remove(id);
         }
 
-        public void Update(int id, Member member)
+        public Member Update(int id, Member member)
         {
-            _memberRepo.Remove(id);
-            _memberRepo.Add(member.Id, member);
+            Member memberToUpdate = Get(id);
+            if (memberToUpdate != null)
+            {
+                memberToUpdate.FirstName = member.FirstName;
+                memberToUpdate.LastName = member.LastName;
+                memberToUpdate.Age = member.Age;
+                memberToUpdate.Address = member.Address;
+                memberToUpdate.PhoneNo = member.PhoneNo;
+                memberToUpdate.Mail = member.Mail;
+                memberToUpdate.COC = member.COC;
+            }
+            return memberToUpdate;
         }
         
         
-        public Member Get(int id)
+        public Member? Get(int id)
         {
             if (_memberRepo.ContainsKey(id))
-            {
+
                 return _memberRepo[id];
-            }
+            
             return null;
         }
-        
+
     }
 }
