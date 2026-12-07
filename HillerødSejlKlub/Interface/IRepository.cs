@@ -5,10 +5,11 @@ using System.Text;
 
 namespace HSKlib.Interface
 {
-    public interface IRepository
+    public interface IRepository<T>
     {
-        void Create();
-        void Update(int id);
-        void Remove(int id);
+        void Create(T entry);
+        T Get(int id);
+        void Update(int id, T entry);
+        void Delete(int id);
     }
 }
