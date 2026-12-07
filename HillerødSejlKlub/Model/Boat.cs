@@ -1,8 +1,5 @@
 ﻿using HSKlib.Exceptions;
-using System;
-using System.Collections.Generic;
-using System.Security.Cryptography.X509Certificates;
-using System.Text;
+using System.ComponentModel.DataAnnotations;
 
 namespace HSKlib.Model;
 
@@ -69,6 +66,7 @@ public abstract class Boat
         get { return _buildYear; }
         set
         {
+            if (string.IsNullOrEmpty(value)) throw new BoatRegistrationException("The boat must have a build year!");
             if (value.Length == 4)
             {
                 char[] array = value.ToCharArray();
@@ -89,6 +87,7 @@ public abstract class Boat
         get { return _sailNo; }
         set
         {
+            if (string.IsNullOrEmpty(value)) throw new BoatRegistrationException("The boat must have a sailnumber");
             if (value.Length == 7)
             {
                 char[] array = value.ToCharArray();
@@ -112,6 +111,7 @@ public abstract class Boat
         get { return _win; }
         set
         {
+            if (string.IsNullOrEmpty(value)) throw new BoatRegistrationException("The boat must have a WIN");
             if (value.Length == 14)
             {
                 char[] array = value.ToCharArray();
@@ -132,11 +132,11 @@ public abstract class Boat
         get { return _size; }
         set
         {
-            if (Size > 0)
+            if (int.IsNegative(value))
             {
-                _size = value;
+                throw new BoatRegistrationException("Size must be greater than 0!");
             }
-            else throw new BoatRegistrationException("Must be greater than 0!");
+            else _size = value;
         }
 
     }
@@ -146,11 +146,11 @@ public abstract class Boat
         get { return _ageRequirement; }
         set
         {
-            if (Size > 0)
+            if (int.IsNegative(value))
             {
-                _ageRequirement = value;
+                throw new BoatRegistrationException("Age must be greater than 0!");
             }
-            else throw new BoatRegistrationException("Must be greater than 0!");
+            else _ageRequirement = value;
         }
     }
     //Checks whether it is booked or there is a repair that makes it unable to sail
