@@ -13,11 +13,11 @@ public enum MotorBoatType
 public class MotorBoat : Boat
 {
     public MotorBoatType MotorBoatType { get; set; }
-    public string MotorInformation { get; set; }
+    public int MotorInformation { get; set; }
 
     public MotorBoat(string model, string hullMaterial, string name, string buildYear,
                      string sailNumber, string winNo, int size, bool requireCOC,
-                     int ageRequirement, MotorBoatType motorBoatType, string motorInformation)
+                     int ageRequirement, MotorBoatType motorBoatType, int motorInformation)
                      : base(model, hullMaterial, name, buildYear , sailNumber, winNo, size, 
                             requireCOC, ageRequirement)
     {

@@ -26,7 +26,7 @@ public abstract class Boat
         get { return _model; }
         set
         {
-            if (!string.IsNullOrEmpty(value))
+            if (!string.IsNullOrWhiteSpace(value))
             {
                 _model = value;
             }
@@ -39,7 +39,7 @@ public abstract class Boat
         get { return _hullMaterial; }
         set
         {
-            if (!string.IsNullOrEmpty(value))
+            if (!string.IsNullOrWhiteSpace(value))
             {
                 _hullMaterial = value;
             }
@@ -52,7 +52,7 @@ public abstract class Boat
         get { return _name; }
         set
         {
-            if (!string.IsNullOrEmpty(value))
+            if (!string.IsNullOrWhiteSpace(value))
             {
                 _name = value;
             }
@@ -66,7 +66,7 @@ public abstract class Boat
         get { return _buildYear; }
         set
         {
-            if (string.IsNullOrEmpty(value)) throw new BoatRegistrationException("The boat must have a build year!");
+            if (string.IsNullOrWhiteSpace(value)) throw new BoatRegistrationException("The boat must have a build year!");
             if (value.Length == 4)
             {
                 char[] array = value.ToCharArray();

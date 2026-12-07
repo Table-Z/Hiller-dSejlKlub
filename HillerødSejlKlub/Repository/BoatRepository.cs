@@ -5,28 +5,39 @@ namespace HSKlib.Repository;
 
 public class BoatRepository
 {
-    public Dictionary<int, Boat> BoatRepo { get; }
+    private Dictionary<int, Boat> _boatRepo = new Dictionary<int, Boat>();
 
-    public BoatRepository()
-    {
-        BoatRepo = new Dictionary<int, Boat>();
-    }
+    public BoatRepository() { }
 
     public void Create(Boat boat)
     {
-        BoatRepo.Add(boat.Id, boat);
+        _boatRepo.Add(boat.Id, boat);
     }
     public void Delete(int id)
     {
-        BoatRepo.Remove(id);
+        _boatRepo.Remove(id);
     }
     public void Update(int id, Boat boat)
     {
-        BoatRepo.Remove(id);
-        BoatRepo.Add(boat.Id, boat);
+        _boatRepo.Remove(id);
+        _boatRepo.Add(id, boat);
     }
     public Boat Get(int id)
     {
-        return BoatRepo[id];
+        return _boatRepo[id];
+    }
+
+    //Needs implementation of Booking and Repair
+    public List<Boat>? SearchByIsAvailable()
+    {
+        List<Boat>? tempList = default;
+
+        return tempList;
+    }
+    public List<Boat>? FilterByIsAvailable()
+    {
+        List<Boat>? tempList = default;
+
+        return tempList;
     }
 }
