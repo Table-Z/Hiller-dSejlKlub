@@ -14,6 +14,7 @@ namespace HSKlib.Model
         private string _imagePath;
 
         //Properties
+        //Checks that the date is today
         public DateOnly CreationDate 
         { get { return _creationDate; } 
             set
@@ -25,6 +26,7 @@ namespace HSKlib.Model
                 _creationDate = value;
             } 
         }
+        //Title must contain a value
         public string Title 
         { get { return _title; } 
             set
@@ -36,18 +38,20 @@ namespace HSKlib.Model
                 _title = value;
             }
         }
+        //Description must contain a value and be less than 1000 characters
         public string Description 
         { get { return _description; } 
             set
             {
-                if (string.IsNullOrWhiteSpace(value))
+                if (string.IsNullOrWhiteSpace(value) || value.Length > 1000)
                 {
-                    throw new PostCreationException($"Description could not be found. Please write a description.");
+                    throw new PostCreationException($"Description could not be found or it was too long.");
                 }
                 _description = value;
             }
         
         }
+        //ImagePath must contain .png or .jpg
         public string ImagePath 
         { get { return _imagePath; } 
             set
