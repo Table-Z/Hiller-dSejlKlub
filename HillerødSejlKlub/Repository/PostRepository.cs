@@ -26,7 +26,7 @@ namespace HSKlib.Repository
         }
 
         //Gets a post based on the title 
-        public Post GetByCreationDate(string title)
+        public Post GetByTitle(string title)
         {
            foreach (var post in _posts)
            {

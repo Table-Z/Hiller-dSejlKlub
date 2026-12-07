@@ -1,4 +1,5 @@
-﻿using System;
+﻿using HSKlib.Exceptions;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -6,14 +7,61 @@ namespace HSKlib.Model
 {
     public class Post
     {
+        //instance fields
+        private DateOnly _creationDate;
+        private string _title;
+        private string _description;
+        private string _imagePath;
+
         //Properties
-        public DateTime CreationDate { get; set; }
-        public string Title { get; set; }
-        public string Description { get; set; }
-        public string ImagePath { get; set; }
+        public DateOnly CreationDate 
+        { get { return _creationDate; } 
+            set
+            {
+                if (value != DateOnly.FromDateTime(DateTime.Now))
+                {
+                    throw new PostCreationException($"Creation date was {value} which is not today.");
+                }
+                _creationDate = value;
+            } 
+        }
+        public string Title 
+        { get { return _title; } 
+            set
+            {
+                if (string.IsNullOrWhiteSpace(value))
+                {
+                    throw new PostCreationException($"Title could not be found. Please write a title.");
+                }
+                _title = value;
+            }
+        }
+        public string Description 
+        { get { return _description; } 
+            set
+            {
+                if (string.IsNullOrWhiteSpace(value))
+                {
+                    throw new PostCreationException($"Description could not be found. Please write a description.");
+                }
+                _description = value;
+            }
+        
+        }
+        public string ImagePath 
+        { get { return _imagePath; } 
+            set
+            {
+                if (!value.Contains(".jpg") && !value.Contains(".png"))
+                {
+                    throw new PostCreationException($"ImagePath was {value}, it should be a .png or a .jpg");
+                }
+                _imagePath = value;
+            }
+        }
 
         //Constructor
-        public Post (DateTime creationDate, string title, string description, string imagePath)
+        public Post (DateOnly creationDate, string title, string description, string imagePath)
         {
             CreationDate = creationDate;
             Title = title;

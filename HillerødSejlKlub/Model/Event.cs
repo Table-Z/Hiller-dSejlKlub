@@ -12,12 +12,12 @@ namespace HSKlib.Model
 
         //Checks if the date is in the past
         public DateTime EventDate 
-        { get; 
+        { get { return _eventDate; }
             set
             {
                 if (value < DateTime.Now)
                 {
-                    throw new EventCreationException($"Date of event was set tp {value} which is in the past.");
+                    throw new EventCreationException($"Date of event was set to {value} which is in the past.");
                 }
                 _eventDate = value;
             } 
@@ -27,7 +27,7 @@ namespace HSKlib.Model
         public Dictionary<int, Member> Participants { get; set; }
 
         
-        public Event (DateTime eventDate, DateTime creationDate, string title, string description, string imagePath) : base (creationDate, title, description, imagePath)
+        public Event (DateTime eventDate, DateOnly creationDate, string title, string description, string imagePath) : base (creationDate, title, description, imagePath)
         {
             EventDate = eventDate;
         }

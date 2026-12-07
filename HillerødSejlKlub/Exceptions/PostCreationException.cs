@@ -4,7 +4,11 @@ using System.Text;
 
 namespace HSKlib.Exceptions
 {
-    public class PostCreationException
+    public class PostCreationException : Exception
     {
+        public PostCreationException() { }
+
+        public PostCreationException(string message) : base (message)
+        { }
     }
 }
