@@ -1,4 +1,5 @@
-﻿using HSKlib.Exceptions;
+﻿using HSKlib.Repository;
+using HSKlib.Exceptions;
 using System;
 using System.Collections.Generic;
 using System.Reflection;
@@ -23,10 +24,9 @@ namespace HSKlib.Model
             } 
         }
 
-        //Not sure if its right
-        public Dictionary<int, Member> Participants { get; set; }
+        //List of participants.
+        private List<Member> _participants = new List<Member>();
 
-        
         public Event (DateTime eventDate, DateOnly creationDate, string title, string description, string imagePath) : base (creationDate, title, description, imagePath)
         {
             EventDate = eventDate;
@@ -35,7 +35,25 @@ namespace HSKlib.Model
         //ToString Method
         public override string ToString()
         {
-            return $"Event:\n|Date of event: {EventDate}\n|Date of Creation: {CreationDate}\n|Title: {Title}\n|Description: {Description}\n|Participants: {Participants}\n|Image: {ImagePath}\n";
+            return $"Event:\n|Date of event: {EventDate}\n|Date of Creation: {CreationDate}\n|Title: {Title}\n|Description: {Description}\n|Participants: {_participants}\n|Image: {ImagePath}\n";
         }
+
+        //Signs up members for event.
+        public void SignUp(Member member)
+        {
+            _participants.Add(member);
+        }
+
+        //Gets all participants in event
+        public List<Member> GetAllParticipants()
+        {
+            foreach (Member member in _participants)
+            {
+                Console.WriteLine(member);
+            }
+            return null;
+        }
+
+      
     }
 }
