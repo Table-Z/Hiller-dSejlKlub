@@ -25,13 +25,36 @@ namespace HSKlib.Model
                {
                 if (value != DateOnly.FromDateTime(DateTime.Now))
                 {
-                    throw new BookingRegistrationException($"Date was {value}, which was not today.");
+                    throw new BookingRegistrationException($"Date was {value}, which is not today.");
                 }
                 _date = value;
                } 
         }
-        public TimeOnly FromTime { get; set; }
-        public TimeOnly ToTime { get; set; }
+        //Check that the starttime is before endtime
+        public TimeOnly FromTime
+        {
+            get { return _fromTime; }
+            set
+            {
+                if (FromTime >= ToTime)
+                {
+                    throw new BookingRegistrationException("Start Time has to start before end time");
+                }
+            }
+        }
+
+        //Checks that endtime is after starttime
+        public TimeOnly ToTime
+        { 
+            get { return _toTime; }
+            set
+            {
+                if (ToTime <= FromTime)
+                {
+                    throw new BookingRegistrationException("End time can not end before start time");
+                }
+            } 
+        }
         public Member BookingMember { get; set; }
         public Boat BookedBoat { get; set; }
 
@@ -47,6 +70,21 @@ namespace HSKlib.Model
         }
 
         //Methods
+
+        //public bool AgeRequirementMet()
+        //{
+
+        //}
+
+        //public bool COCRequiremenMet() 
+        //{
+
+        //}
+
+        //public bool ConfirmBooking()
+        //{
+
+        //}
 
         //ToString method
         public override string ToString()
