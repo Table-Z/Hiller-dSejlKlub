@@ -29,7 +29,7 @@ public class MemberRepository
         {
             memberToUpdate.FirstName = member.FirstName;
             memberToUpdate.LastName = member.LastName;
-            memberToUpdate.AgeRequirementMet = member.AgeRequirementMet;
+            memberToUpdate.Age = member.Age;
             memberToUpdate.Address = member.Address;
             memberToUpdate.PhoneNo = member.PhoneNo;
             memberToUpdate.Mail = member.Mail;
@@ -52,7 +52,7 @@ public class MemberRepository
     //If a parameter is null, then accept the member.
     //A property must match the given criteria. Must meet all criteria.
     //All parameters are optional.
-    public List<Member>? Search(string? firstName = null, string? lastName = null, string? age = null, string? address = null, 
+    public List<Member>? Search(string? firstName = null, string? lastName = null, int? age = null, string? address = null, 
                                 string? phoneNo = null, string? mail = null, bool? coc = null)
     {
         List<Member>? tempList = _memberRepo.Values.ToList();
@@ -79,7 +79,7 @@ public class MemberRepository
     //Filter
     //A parameter must be provided and a property must not match the given criteria, then accept the member. Must meet all criteria.
     //All parameters are optional.
-    public List<Member>? Filter(string? firstName = null, string? lastName = null, string? age = null, string? address = null,
+    public List<Member>? Filter(string? firstName = null, string? lastName = null, int? age = null, string? address = null,
                                 string? phoneNo = null, string? mail = null, bool? coc = null)
     {
         List<Member>? tempList = _memberRepo.Values.ToList();
@@ -89,7 +89,7 @@ public class MemberRepository
         {
             if ((firstName != null && member.FirstName != firstName) ||
                 (lastName != null && member.LastName != lastName) ||
-                (age != null && member.AgeRequirementMet != age) ||
+                (age != null && member.Age != age) ||
                 (address != null && member.Address != address) ||
                 (phoneNo != null && member.PhoneNo != phoneNo) ||
                 (mail != null && member.Mail != mail) ||

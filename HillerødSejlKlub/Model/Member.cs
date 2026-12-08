@@ -120,7 +120,7 @@ namespace HSKlib.Model
 
         //Constructor
 
-        public Member (string firstName, string lastName, string age, string address, string phoneNo, string mail, bool coc)
+        public Member (string firstName, string lastName, int age, string address, string phoneNo, string mail, bool coc)
         {
             Id = nextId++;
             FirstName = firstName;
@@ -136,7 +136,7 @@ namespace HSKlib.Model
 
         public override string ToString()
         {
-            return $"Member: {Id}, {FirstName}, {LastName}, {AgeRequirementMet}, {Address}, {PhoneNo}, {Mail}, {COC}";
+            return $"Member: {Id}, {FirstName}, {LastName}, {Age}, {Address}, {PhoneNo}, {Mail}, {COC}";
         }
 
 
