@@ -1,8 +1,9 @@
-﻿using HSKlib.Model;
+﻿using HSKlib.Interface;
+using HSKlib.Model;
 
 namespace HSKlib.Repository;
 
-public class MemberRepository 
+public class MemberRepository : IMemberRepository
 {
     private Dictionary<int, Member> _memberRepo;
 
@@ -12,7 +13,7 @@ public class MemberRepository
        _memberRepo = new Dictionary<int, Member>();
     }
 
-    public void Create(Member member)
+    public void Add(Member member)
     {   
         _memberRepo.Add(member.Id, member);
     }
@@ -24,7 +25,7 @@ public class MemberRepository
 
     public Member Update(int id, Member member)
     {
-        Member memberToUpdate = GetById(id);
+        Member memberToUpdate = Get(id);
         if (memberToUpdate != null)
         {
             memberToUpdate.FirstName = member.FirstName;
@@ -39,7 +40,7 @@ public class MemberRepository
     }
     
     
-    public Member? GetById(int id)
+    public Member? Get(int id)
     {
         if (_memberRepo.ContainsKey(id))
 
@@ -47,8 +48,12 @@ public class MemberRepository
         
         return null;
     }
+    public List<Member> GetAll()
+    {
+        return _memberRepo.Values.ToList();
+    }
 
-    //Filter
+    //Search
     //If a parameter is null, then accept the member.
     //A property must match the given criteria. Must meet all criteria.
     //All parameters are optional.
