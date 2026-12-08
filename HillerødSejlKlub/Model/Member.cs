@@ -11,7 +11,7 @@ namespace HSKlib.Model
         private static int nextId = 1;
         private string _firstName;
         private string _lastName;
-        private string _age;
+        private int _age;
         private string _address;
         private string _phoneNo;
         private string _mail;
@@ -29,9 +29,11 @@ namespace HSKlib.Model
             {
                 if (string.IsNullOrWhiteSpace(value))
                 {
+
                      throw new MemberRegistrationException("A member must have a firstname");
                 }
                 _firstName = value;
+
             }
         }
 
@@ -43,25 +45,28 @@ namespace HSKlib.Model
             {
                 if (string.IsNullOrWhiteSpace(value))
                 {
+
                    throw new MemberRegistrationException("A member must have a lastname");
                 }
                  _lastName = value;
-            }
 
+            }
         }
 
-        //Age must have a value
-        public string Age
+        //Age must be over 5
+        public int Age
         {
             get { return _age; }
             set
             {
-                if (string.IsNullOrWhiteSpace(value))
+                if (int.IsNegative(value))
                 {
-                    throw new MemberRegistrationException("A member must have an age");
+
+                    throw new MemberRegistrationException("A member can not be under 5");
                 }
                 _age = value;
             }   
+  
         }
 
         //Address must have a value
@@ -74,8 +79,11 @@ namespace HSKlib.Model
                 {
                     throw new MemberRegistrationException("A member must have an address");
                 }
-                _address = value;
+                 _address = value;
             }
+
+    
+          
         }
 
         //PhoneNo must contain between 8-11 characters 
@@ -89,7 +97,6 @@ namespace HSKlib.Model
                 if (value.Length < 8 || value.Length > 11)
                     throw new MemberRegistrationException("Phonenumber must be between 8 and 11 characters");
                 _phoneNo = value;
-
             }
         }
 
@@ -99,12 +106,13 @@ namespace HSKlib.Model
             get { return _mail; }
             set
             {
-                if (string.IsNullOrWhiteSpace(value))
-                {
-                    throw new MemberRegistrationException("A member must have a mail");
-                }
-                _mail = value;
+               if (string.IsNullOrWhiteSpace(value))
+               {
+                throw new MemberRegistrationException("A member must have a mail");
+               }
+               _mail = value;
             }
+
         }
 
         
@@ -128,7 +136,7 @@ namespace HSKlib.Model
 
         public override string ToString()
         {
-            return $"Member: {Id}, {FirstName}, {LastName}, {Age}, {Address}, {PhoneNo}, {Mail}, {COC}";
+            return $"Member: {Id}, {FirstName}, {LastName}, {AgeRequirementMet}, {Address}, {PhoneNo}, {Mail}, {COC}";
         }
 
 
