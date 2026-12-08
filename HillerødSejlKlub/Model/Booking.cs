@@ -71,20 +71,26 @@ namespace HSKlib.Model
 
         //Methods
 
-        //public bool AgeRequirementMet()
-        //{
-        //    return Member.Age = Boat.AgeRequirement
-        //}
+        public bool AgeRequirementMet()
+        {
+            return BookingMember.Age >= BookedBoat.AgeRequirement;
+        }
 
-        //public bool COCRequiremenMet()
-        //{
+        public bool COCRequiremenMet()
+        {
+            return BookingMember.COC != BookedBoat.RequireCOC;
+        }
 
-        //}
-
-        //public bool ConfirmBooking()
-        //{
-
-        //}
+        //Checks if the booking lives up to the requirements
+        public bool ConfirmBooking()
+        {
+            if (!AgeRequirementMet() && !COCRequiremenMet())
+            {
+                throw new BookingRegistrationException("Member does not meet the age requirement nor does member have a COC.");
+            }
+            return true;
+           
+        }
 
         //ToString method
         public override string ToString()

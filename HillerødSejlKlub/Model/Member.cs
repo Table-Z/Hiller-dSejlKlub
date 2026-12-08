@@ -11,7 +11,7 @@ namespace HSKlib.Model
         private static int nextId = 1;
         private string _firstName;
         private string _lastName;
-        private string _age;
+        private int _age;
         private string _address;
         private string _phoneNo;
         private string _mail;
@@ -53,16 +53,16 @@ namespace HSKlib.Model
             }
         }
 
-        //Age must have a value
-        public string AgeRequirementMet
+        //Age must be over 5
+        public int Age
         {
             get { return _age; }
             set
             {
-                if (string.IsNullOrWhiteSpace(value))
+                if (int.IsNegative(value))
                 {
 
-                    throw new MemberRegistrationException("A member must have an age");
+                    throw new MemberRegistrationException("A member can not be under 5");
                 }
                 _age = value;
             }   
@@ -125,7 +125,7 @@ namespace HSKlib.Model
             Id = nextId++;
             FirstName = firstName;
             LastName = lastName;
-            AgeRequirementMet = age;
+            Age = age;
             Address = address;
             PhoneNo = phoneNo;
             Mail = mail;
