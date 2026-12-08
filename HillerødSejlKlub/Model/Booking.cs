@@ -8,9 +8,11 @@ namespace HSKlib.Model
     public class Booking
     {
         //Instance fields
+        
         private DateOnly _date;
         private TimeOnly _fromTime;
         private TimeOnly _toTime;
+        private static int nextId = 1;
 
 
         //Properties
@@ -55,12 +57,15 @@ namespace HSKlib.Model
                 _toTime = value;
             } 
         }
+        
         public Member BookingMember { get; set; }
         public Boat BookedBoat { get; set; }
+        public int Id { get; }
 
         //Constructor
         public Booking(DateOnly date, TimeOnly toTime, TimeOnly fromTime, Member bookingMember, Boat bookedBoat)
         {
+            Id = nextId++;
             Date = date;
             ToTime = toTime;
             FromTime = fromTime;
@@ -95,7 +100,7 @@ namespace HSKlib.Model
         //ToString method
         public override string ToString()
         {
-            return $"Bookings: {Date}, {ToTime}, {FromTime}, {BookingMember}, {BookedBoat}";
+            return $"Bookings: {Id}, {Date}, {ToTime}, {FromTime}, {BookingMember}, {BookedBoat}";
         }
     }
 }
