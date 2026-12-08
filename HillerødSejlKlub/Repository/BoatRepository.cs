@@ -32,7 +32,7 @@ public class BoatRepository : IBoatRepository
     }
 
     //Returns a list of either all available or all unavailable boats.
-    List<Boat>? IsAvailable(bool availability)
+    public List<Boat>? IsAvailable(bool availability)
     {
         List<Boat> tempList = new List<Boat>();
         foreach(Boat boat in GetAll())

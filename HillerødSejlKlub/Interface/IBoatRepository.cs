@@ -8,6 +8,4 @@ public interface IBoatRepository
     Boat Get(int id);
     void Update(int id, Boat entry);
     void Delete(int id);
-    List<Boat> GetAll();
-    List<Boat>? IsAvailable(bool availability);
 }

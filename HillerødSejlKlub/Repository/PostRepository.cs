@@ -1,15 +1,16 @@
-﻿using HSKlib.Model;
+﻿using HSKlib.Interface;
+using HSKlib.Model;
 using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace HSKlib.Repository
 {
-    public class PostRepository
+    public class PostRepository : IBlogRepository
     {
         List<Post> _posts = new List<Post>();
 
-        public void Create(Post post)
+        public void Add(Post post)
         {
             _posts.Add(post);
         }
@@ -19,10 +20,14 @@ namespace HSKlib.Repository
             _posts.Remove(post);
         }
 
-        public void Update(Post post)
+        public void Update(Post updateEntry, Post newEntry)
         {
-            _posts.Remove(post);
-            _posts.Add(post);
+            _posts.Remove(updateEntry);
+            _posts.Add(newEntry);
+        }
+        public Post? Get(Post post)
+        {
+            return null;
         }
 
         //Gets a post based on the title 
@@ -50,7 +55,7 @@ namespace HSKlib.Repository
         }
 
         //Gets all posts
-        public List<Post> GetPosts()
+        public List<Post> GetAll()
         {
             foreach (Post post in _posts)
             {

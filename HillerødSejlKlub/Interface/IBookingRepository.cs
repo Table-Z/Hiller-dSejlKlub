@@ -8,6 +8,4 @@ public interface IBookingRepository
     Booking Get(int id);
     void Update(int id, Booking entry);
     void Delete(int id);
-    List<Post> GetAll();
-    List<Booking>? IsReturnedInTime();
 }
