@@ -8,6 +8,7 @@ namespace HSKlib.Repository
 {
     public class BookingRepository : IBookingRepository
     {
+
         public void Add(Booking entry)
         {
             throw new NotImplementedException();

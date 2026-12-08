@@ -5,13 +5,8 @@ namespace HSKlib.Repository;
 
 public class MemberRepository : IMemberRepository
 {
-    private Dictionary<int, Member> _memberRepo;
+    private Dictionary<int, Member> _memberRepo = new Dictionary<int, Member>();
 
-
-    public MemberRepository()
-    {
-       _memberRepo = new Dictionary<int, Member>();
-    }
 
     public void Add(Member member)
     {   
