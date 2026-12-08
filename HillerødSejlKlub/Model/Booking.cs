@@ -47,7 +47,7 @@ namespace HSKlib.Model
         { 
             get { return _toTime; }
             set
-            {
+            { 
                 if (value <= FromTime)
                 {
                     throw new BookingRegistrationException($"{value} can not end before start time");
@@ -59,13 +59,13 @@ namespace HSKlib.Model
         public Boat BookedBoat { get; set; }
 
         //Constructor
-        public Booking(DateOnly date, TimeOnly fromTime, TimeOnly toTime, Member bookingMember, Boat bookedBoat)
+        public Booking(DateOnly date, TimeOnly toTime, TimeOnly fromTime, Member bookingMember, Boat bookedBoat)
         {
             Date = date;
-            FromTime = fromTime;
             ToTime = toTime;
-            Member member = bookingMember;
-            Boat boat = bookedBoat;
+            FromTime = fromTime;
+            BookingMember = bookingMember; 
+            BookedBoat = bookedBoat;
 
         }
 
@@ -95,7 +95,7 @@ namespace HSKlib.Model
         //ToString method
         public override string ToString()
         {
-            return $"Bookings: {Date}, {FromTime}, {ToTime}, {BookingMember}, {BookedBoat}";
+            return $"Bookings: {Date}, {ToTime}, {FromTime}, {BookingMember}, {BookedBoat}";
         }
     }
 }
