@@ -59,32 +59,39 @@ namespace HSKlib.Model
         public Boat BookedBoat { get; set; }
 
         //Constructor
-        public Booking(DateOnly date, TimeOnly fromTime, TimeOnly toTime, Member bookingMember, Boat bookedBoat)
+        public Booking(DateOnly date, TimeOnly fromTime, TimeOnly toTime, Member member, Boat bookedBoat)
         {
             Date = date;
             FromTime = fromTime;
             ToTime = toTime;
-            BookingMember = bookingMember;
-            BookedBoat = bookedBoat;
+            Member bookingMember = bookingMember;
+            Boat boat = bookedBoat;
 
         }
 
         //Methods
 
-        //public bool AgeRequirementMet()
-        //{
+        public bool AgeRequirementMet()
+        {
+            if ()
+            {
+                Console.WriteLine();
+            }
+            else
+            {
+                Console.WriteLine();
+            }
+        }
 
-        //}
+        public bool COCRequiremenMet()
+        {
 
-        //public bool COCRequiremenMet() 
-        //{
+        }
 
-        //}
+        public bool ConfirmBooking()
+        {
 
-        //public bool ConfirmBooking()
-        //{
-
-        //}
+        }
 
         //ToString method
         public override string ToString()

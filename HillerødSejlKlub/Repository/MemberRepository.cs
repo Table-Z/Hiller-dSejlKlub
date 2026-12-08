@@ -29,7 +29,7 @@ public class MemberRepository
         {
             memberToUpdate.FirstName = member.FirstName;
             memberToUpdate.LastName = member.LastName;
-            memberToUpdate.Age = member.Age;
+            memberToUpdate.AgeRequirementMet = member.AgeRequirementMet;
             memberToUpdate.Address = member.Address;
             memberToUpdate.PhoneNo = member.PhoneNo;
             memberToUpdate.Mail = member.Mail;
@@ -53,7 +53,7 @@ public class MemberRepository
         List<Member>? tempList = null;
         foreach (KeyValuePair<int, Member> member in _memberRepo)
         {
-            if (member.Value.Age == age)
+            if (member.Value.AgeRequirementMet == age)
             {
                 tempList.Add(member.Value);
             }
@@ -70,7 +70,7 @@ public class MemberRepository
         {
             if ((firstName != null && member.FirstName != firstName) || 
                 (lastName != null && member.LastName != lastName) ||
-                (age != null && member.Age != age) ||
+                (age != null && member.AgeRequirementMet != age) ||
                 (address != null && member.Address != address) ||
                 (phoneNo != null && member.PhoneNo != phoneNo) ||
                 (mail != null && member.Mail != mail) ||
@@ -89,7 +89,7 @@ public class MemberRepository
         List<Member>? tempList = null;
         foreach (KeyValuePair<int, Member> member in _memberRepo)
         {
-            if (member.Value.Age != age)
+            if (member.Value.AgeRequirementMet != age)
             {
                 tempList.Add(member.Value);
             }
