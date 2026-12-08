@@ -46,12 +46,13 @@ namespace HSKlib.Model
         public RepairStatus Status { get; set; }
         public Boat Boat { get; set; }
 
-        public Repair (DateOnly registrationDate, string reparation, DateOnly reparationDate, Boat boat)
+        public Repair (DateOnly registrationDate, string reparation, Boat boat)
         {
+            DateOnly standard = new DateOnly(1111, 11, 11);
             RegistrationDate = registrationDate;
             Reparation = reparation;
-            ReparationDate = reparationDate;
             Status = RepairStatus.NeedsRepair;
+            ReparationDate = standard; 
             Boat = boat;
             Id = nextId++;
         }
@@ -66,6 +67,7 @@ namespace HSKlib.Model
             if (Status == RepairStatus.NeedsRepair)
             {
                 Status = RepairStatus.RepairOnGoing;
+                ReparationDate = DateOnly.FromDateTime(DateTime.Now);
             }
             else Status = RepairStatus.RepairCompleted;
             
