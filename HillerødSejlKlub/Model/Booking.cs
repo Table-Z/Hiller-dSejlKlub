@@ -11,8 +11,6 @@ namespace HSKlib.Model
         private DateOnly _date;
         private TimeOnly _fromTime;
         private TimeOnly _toTime;
-        private Member _bookingMember;
-        private Boat _bookedBoat;
 
 
         //Properties
@@ -36,10 +34,11 @@ namespace HSKlib.Model
             get { return _fromTime; }
             set
             {
-                if (FromTime >= ToTime)
+                if (value >= ToTime)
                 {
-                    throw new BookingRegistrationException("Start Time has to start before end time");
+                    throw new BookingRegistrationException($"{value} has to start before end time");
                 }
+                _fromTime = value;
             }
         }
 
@@ -49,49 +48,43 @@ namespace HSKlib.Model
             get { return _toTime; }
             set
             {
-                if (ToTime <= FromTime)
+                if (value <= FromTime)
                 {
-                    throw new BookingRegistrationException("End time can not end before start time");
+                    throw new BookingRegistrationException($"{value} can not end before start time");
                 }
+                _toTime = value;
             } 
         }
         public Member BookingMember { get; set; }
         public Boat BookedBoat { get; set; }
 
         //Constructor
-        public Booking(DateOnly date, TimeOnly fromTime, TimeOnly toTime, Member member, Boat bookedBoat)
+        public Booking(DateOnly date, TimeOnly fromTime, TimeOnly toTime, Member bookingMember, Boat bookedBoat)
         {
             Date = date;
             FromTime = fromTime;
             ToTime = toTime;
-            Member bookingMember = bookingMember;
+            Member member = bookingMember;
             Boat boat = bookedBoat;
 
         }
 
         //Methods
 
-        public bool AgeRequirementMet()
-        {
-            if ()
-            {
-                Console.WriteLine();
-            }
-            else
-            {
-                Console.WriteLine();
-            }
-        }
+        //public bool AgeRequirementMet()
+        //{
+        //    return Member.Age = Boat.AgeRequirement
+        //}
 
-        public bool COCRequiremenMet()
-        {
+        //public bool COCRequiremenMet()
+        //{
 
-        }
+        //}
 
-        public bool ConfirmBooking()
-        {
+        //public bool ConfirmBooking()
+        //{
 
-        }
+        //}
 
         //ToString method
         public override string ToString()
