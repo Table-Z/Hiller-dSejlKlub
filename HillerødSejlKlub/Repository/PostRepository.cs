@@ -37,6 +37,17 @@ namespace HSKlib.Repository
            }
             return null;
         }
+        public Post GetByDescription(string searchDescription)
+        {
+            foreach (var post in _posts)
+            {
+                if (post.Description.Contains(searchDescription))
+                {
+                    return post;
+                }
+            }
+            return null;
+        }
 
         //Gets all posts
         public List<Post> GetPosts()
