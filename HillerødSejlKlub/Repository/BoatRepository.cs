@@ -31,9 +31,27 @@ public class BoatRepository : IBoatRepository
         return _boatRepo.Values.ToList();
     }
 
-    //Needs implementation of Booking and Repair
+    //Returns a list of either all available or all unavailable boats.
     List<Boat>? IsAvailable(bool availability)
     {
-        return null;
+        List<Boat> tempList = new List<Boat>();
+        foreach(Boat boat in GetAll())
+        {
+            if (availability == true)
+            {
+                if (boat.IsAvailable == true)
+                {
+                    tempList.Add(boat);
+                }
+            }
+            else
+            {
+                if (boat.IsAvailable == false)
+                {
+                    tempList.Add(boat);
+                }
+            }
+        }
+        return tempList;
     }
 }
