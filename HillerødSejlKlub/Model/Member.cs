@@ -27,11 +27,11 @@ namespace HSKlib.Model
             get { return _firstName; }
             set
             {
-                //if (string.IsNullOrWhiteSpace(value))
-                //{
-                //    _firstName = value;
-                //}
-                //else throw new MemberRegistrationException("A member must have a firstname");
+                if (string.IsNullOrWhiteSpace(value))
+                {
+                     throw new MemberRegistrationException("A member must have a firstname");
+                }
+                _firstName = value;
             }
         }
 
@@ -41,12 +41,11 @@ namespace HSKlib.Model
             get { return _lastName; }
             set
             {
-                //if (string.IsNullOrWhiteSpace(value))
-                //{
-                //    _lastName = value;
-                //}
-                //else throw new MemberRegistrationException("A member must have a lastname");
-
+                if (string.IsNullOrWhiteSpace(value))
+                {
+                   throw new MemberRegistrationException("A member must have a lastname");
+                }
+                 _lastName = value;
             }
 
         }
@@ -57,12 +56,12 @@ namespace HSKlib.Model
             get { return _age; }
             set
             {
-                //if (string.IsNullOrWhiteSpace(value))
-                //{
-                //    _age = value;
-                //}
-                //else throw new MemberRegistrationException("A member must have an age");
-            }
+                if (string.IsNullOrWhiteSpace(value))
+                {
+                    throw new MemberRegistrationException("A member must have an age");
+                }
+                _age = value;
+            }   
         }
 
         //Address must have a value
@@ -71,11 +70,11 @@ namespace HSKlib.Model
             get { return _address; }
             set
             {
-                //if (string.IsNullOrwhiteSpace(value))
-                //{
-                //    _address = value;
-                //}
-                //else throw new MemberRegistrationException("A member must have an address");
+                if (string.IsNullOrWhiteSpace(value))
+                {
+                    throw new MemberRegistrationException("A member must have an address");
+                }
+                _address = value;
             }
         }
 
@@ -85,10 +84,10 @@ namespace HSKlib.Model
             get { return _phoneNo; }
             set
             {
-                //if (value == null)
-                //    throw new MemberRegistrationException("Phonenumber is null");
-                //if (value.Length < 8 || value.Length > 11)
-                //    throw new MemberRegistrationException("Phonenumber must be between 8 and 11 characters");
+                if (value == null)
+                    throw new MemberRegistrationException("Phonenumber is null");
+                if (value.Length < 8 || value.Length > 11)
+                    throw new MemberRegistrationException("Phonenumber must be between 8 and 11 characters");
                 _phoneNo = value;
 
             }
@@ -100,11 +99,11 @@ namespace HSKlib.Model
             get { return _mail; }
             set
             {
-                //if (string.IsNullOrWhiteSpace(value))
-                //{
-                //    _mail = value;
-                //}
-                //else throw new MemberRegistrationException("A member must have a mail");
+                if (string.IsNullOrWhiteSpace(value))
+                {
+                    throw new MemberRegistrationException("A member must have a mail");
+                }
+                _mail = value;
             }
         }
 

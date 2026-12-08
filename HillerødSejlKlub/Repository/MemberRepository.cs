@@ -30,7 +30,7 @@ public class MemberRepository
 
     public Member Update(int id, Member member)
     {
-        Member memberToUpdate = Get(id);
+        Member memberToUpdate = GetById(id);
         if (memberToUpdate != null)
         {
             memberToUpdate.FirstName = member.FirstName;
@@ -45,7 +45,7 @@ public class MemberRepository
     }
     
     
-    public Member? Get(int id)
+    public Member? GetById(int id)
     {
         if (_memberRepo.ContainsKey(id))
 
