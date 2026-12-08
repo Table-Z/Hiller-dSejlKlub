@@ -5,7 +5,7 @@ using HSKlib.Repository;
 namespace HSKTest.RepositoriesTest
 {
     [TestClass]
-    public sealed class BoatRepositoryTest
+    public class BoatRepositoryTest
     {
         [TestMethod]
         public void TestAdd()

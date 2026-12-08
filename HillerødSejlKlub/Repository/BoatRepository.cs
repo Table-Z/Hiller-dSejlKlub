@@ -7,6 +7,11 @@ public class BoatRepository
 {
     private Dictionary<int, Boat> _boatRepo = new Dictionary<int, Boat>();
 
+    public Dictionary<int, Boat> BoatRepo
+    {
+        get { return _boatRepo; }
+    }
+
     public BoatRepository() { }
 
     public void Create(Boat boat)

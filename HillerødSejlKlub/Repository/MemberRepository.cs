@@ -1,10 +1,4 @@
-﻿using HSKlib.Interface;
-using HSKlib.Model;
-using System;
-using System.Collections.Generic;
-using System.Runtime.ExceptionServices;
-using System.Text;
-
+﻿using HSKlib.Model;
 
 namespace HSKlib.Repository;
 
@@ -30,7 +24,7 @@ public class MemberRepository
 
     public Member Update(int id, Member member)
     {
-        Member memberToUpdate = Get(id);
+        Member memberToUpdate = GetById(id);
         if (memberToUpdate != null)
         {
             memberToUpdate.FirstName = member.FirstName;
@@ -45,7 +39,7 @@ public class MemberRepository
     }
     
     
-    public Member? Get(int id)
+    public Member? GetById(int id)
     {
         if (_memberRepo.ContainsKey(id))
 
@@ -66,6 +60,30 @@ public class MemberRepository
         }
         return tempList;
     }
+
+    public List<Member>? Search(string? firstName = null, string? lastName = null, string? age = null, string? address = null, 
+                                string? phoneNo = null, string? mail = null, bool? coc = null)
+    {
+        List<Member>? tempList = _memberRepo.Values.ToList();
+
+        foreach (Member member in tempList)
+        {
+            if ((firstName != null && member.FirstName != firstName) || 
+                (lastName != null && member.LastName != lastName) ||
+                (age != null && member.Age != age) ||
+                (address != null && member.Address != address) ||
+                (phoneNo != null && member.PhoneNo != phoneNo) ||
+                (mail != null && member.Mail != mail) ||
+                (coc != null && member.COC != coc))
+            {
+                tempList.Remove(member);
+            }
+        }
+
+        return tempList;
+    }
+
+
     public List<Member>? FilterByAge(string age)
     {
         List<Member>? tempList = null;
