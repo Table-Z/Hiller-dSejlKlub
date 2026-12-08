@@ -29,9 +29,9 @@ namespace HSKlib.Model
             {
                 if (string.IsNullOrWhiteSpace(value))
                 {
-                    _firstName = value;
+                     throw new MemberRegistrationException("A member must have a firstname");
                 }
-                else throw new MemberRegistrationException("A member must have a firstname");
+                _firstName = value;
             }
         }
 
@@ -43,10 +43,9 @@ namespace HSKlib.Model
             {
                 if (string.IsNullOrWhiteSpace(value))
                 {
-                    _lastName = value;
+                   throw new MemberRegistrationException("A member must have a lastname");
                 }
-                else throw new MemberRegistrationException("A member must have a lastname");
-
+                 _lastName = value;
             }
 
         }
@@ -59,10 +58,10 @@ namespace HSKlib.Model
             {
                 if (string.IsNullOrWhiteSpace(value))
                 {
-                    _age = value;
+                    throw new MemberRegistrationException("A member must have an age");
                 }
-                else throw new MemberRegistrationException("A member must have an age");
-            }
+                _age = value;
+            }   
         }
 
         //Address must have a value
@@ -71,11 +70,11 @@ namespace HSKlib.Model
             get { return _address; }
             set
             {
-                if (string.IsNullOrwhiteSpace(value))
+                if (string.IsNullOrWhiteSpace(value))
                 {
-                    _address = value;
+                    throw new MemberRegistrationException("A member must have an address");
                 }
-                else throw new MemberRegistrationException("A member must have an address");
+                _address = value;
             }
         }
 
@@ -102,9 +101,9 @@ namespace HSKlib.Model
             {
                 if (string.IsNullOrWhiteSpace(value))
                 {
-                    _mail = value;
+                    throw new MemberRegistrationException("A member must have a mail");
                 }
-                else throw new MemberRegistrationException("A member must have a mail");
+                _mail = value;
             }
         }
 
