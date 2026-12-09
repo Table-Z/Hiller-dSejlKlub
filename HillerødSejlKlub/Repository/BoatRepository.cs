@@ -54,4 +54,71 @@ public class BoatRepository : IBoatRepository
         }
         return tempList;
     }
+
+    public List<Boat>? Search(bool? requireCOC = null, int? ageRequirement = null, SailBoatType? sailBoatType = null, 
+                              MotorBoatType? motorBoatType = null)
+    {
+        List<Boat>? tempList = IsAvailable(true);
+        List<Boat>? searchList = new List<Boat>();
+
+        foreach (Boat boat in tempList)
+        {
+            if (boat is SailBoat)
+            {
+                SailBoat sailBoat = (SailBoat)boat;
+                if ((requireCOC == null || sailBoat.RequireCOC == requireCOC) &&
+                    (ageRequirement == null || sailBoat.AgeRequirement == ageRequirement) &&
+                    (sailBoatType == null || sailBoat.SailBoatType == sailBoatType))
+                {
+                    searchList.Add(sailBoat);
+                }
+
+            }
+            if (boat is MotorBoat)
+            {
+                MotorBoat motorBoat = (MotorBoat)boat;
+                if ((requireCOC == null || motorBoat.RequireCOC == requireCOC) &&
+                    (ageRequirement == null || motorBoat.AgeRequirement == ageRequirement) &&
+                    (sailBoatType == null || motorBoat.MotorBoatType == motorBoatType))
+                {
+                    searchList.Add(motorBoat);
+                }
+
+            }
+        }
+        return searchList;
+    }
+    public List<Boat>? Filter(bool? requireCOC = null, int? ageRequirement = null, SailBoatType? sailBoatType = null,
+                            MotorBoatType? motorBoatType = null)
+    {
+        List<Boat>? tempList = IsAvailable(true);
+        List<Boat>? searchList = new List<Boat>();
+
+        foreach (Boat boat in tempList)
+        {
+            if (boat is SailBoat)
+            {
+                SailBoat sailBoat = (SailBoat)boat;
+                if ((requireCOC != null && sailBoat.RequireCOC != requireCOC) ||
+                    (ageRequirement != null && sailBoat.AgeRequirement != ageRequirement) ||
+                    (sailBoatType != null && sailBoat.SailBoatType != sailBoatType))
+                {
+                    searchList.Add(sailBoat);
+                }
+
+            }
+            if (boat is MotorBoat)
+            {
+                MotorBoat motorBoat = (MotorBoat)boat;
+                if ((requireCOC != null && motorBoat.RequireCOC != requireCOC) &&
+                    (ageRequirement != null || motorBoat.AgeRequirement != ageRequirement) &&
+                    (sailBoatType != null || motorBoat.MotorBoatType != motorBoatType))
+                {
+                    searchList.Add(motorBoat);
+                }
+
+            }
+        }
+        return searchList;
+    }
 }
