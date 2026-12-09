@@ -3,18 +3,13 @@ using HSKlib.Model;
 
 namespace HSKlib.Repository;
 
-public class BoatRepository
+public class BoatRepository : IBoatRepository
 {
     private Dictionary<int, Boat> _boatRepo = new Dictionary<int, Boat>();
 
-    public Dictionary<int, Boat> BoatRepo
-    {
-        get { return _boatRepo; }
-    }
-
     public BoatRepository() { }
 
-    public void Create(Boat boat)
+    public void Add(Boat boat)
     {
         _boatRepo.Add(boat.Id, boat);
     }
@@ -31,18 +26,32 @@ public class BoatRepository
     {
         return _boatRepo[id];
     }
-
-    //Needs implementation of Booking and Repair
-    public List<Boat>? SearchByIsAvailable()
+    public List<Boat> GetAll()
     {
-        List<Boat>? tempList = default;
-
-        return tempList;
+        return _boatRepo.Values.ToList();
     }
-    public List<Boat>? FilterByIsAvailable()
-    {
-        List<Boat>? tempList = default;
 
+    //Returns a list of either all available or all unavailable boats.
+    public List<Boat>? IsAvailable(bool availability)
+    {
+        List<Boat> tempList = new List<Boat>();
+        foreach(Boat boat in GetAll())
+        {
+            if (availability == true)
+            {
+                if (boat.IsAvailable == true)
+                {
+                    tempList.Add(boat);
+                }
+            }
+            else
+            {
+                if (boat.IsAvailable == false)
+                {
+                    tempList.Add(boat);
+                }
+            }
+        }
         return tempList;
     }
 }

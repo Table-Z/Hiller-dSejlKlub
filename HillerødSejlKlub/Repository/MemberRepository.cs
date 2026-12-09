@@ -1,18 +1,14 @@
-﻿using HSKlib.Model;
+﻿using HSKlib.Interface;
+using HSKlib.Model;
 
 namespace HSKlib.Repository;
 
-public class MemberRepository 
+public class MemberRepository : IMemberRepository
 {
-    private Dictionary<int, Member> _memberRepo;
+    private Dictionary<int, Member> _memberRepo = new Dictionary<int, Member>();
 
 
-    public MemberRepository()
-    {
-       _memberRepo = new Dictionary<int, Member>();
-    }
-
-    public void Create(Member member)
+    public void Add(Member member)
     {   
         _memberRepo.Add(member.Id, member);
     }
@@ -24,7 +20,7 @@ public class MemberRepository
 
     public Member Update(int id, Member member)
     {
-        Member memberToUpdate = GetById(id);
+        Member memberToUpdate = Get(id);
         if (memberToUpdate != null)
         {
             memberToUpdate.FirstName = member.FirstName;
@@ -39,7 +35,7 @@ public class MemberRepository
     }
     
     
-    public Member? GetById(int id)
+    public Member? Get(int id)
     {
         if (_memberRepo.ContainsKey(id))
 
@@ -47,28 +43,51 @@ public class MemberRepository
         
         return null;
     }
-
-    public List<Member>? SearchByAge(string age)
+    public List<Member> GetAll()
     {
-        List<Member>? tempList = null;
-        foreach (KeyValuePair<int, Member> member in _memberRepo)
-        {
-            if (member.Value.Age == age)
-            {
-                tempList.Add(member.Value);
-            }
-        }
-        return tempList;
+        return _memberRepo.Values.ToList();
     }
 
-    public List<Member>? Search(string? firstName = null, string? lastName = null, string? age = null, string? address = null, 
+    //Search
+    //If a parameter is null, then accept the member.
+    //A property must match the given criteria. Must meet all criteria.
+    //All parameters are optional.
+    public List<Member>? Search(string? firstName = null, string? lastName = null, int? age = null, string? address = null, 
                                 string? phoneNo = null, string? mail = null, bool? coc = null)
     {
         List<Member>? tempList = _memberRepo.Values.ToList();
+        List<Member>? searchList = new List<Member>();
 
         foreach (Member member in tempList)
         {
-            if ((firstName != null && member.FirstName != firstName) || 
+            if ((firstName == null || member.FirstName == firstName) && 
+                (lastName == null || member.LastName == lastName) &&
+                (age == null || member.Age == age) &&
+                (address == null || member.Address == address) &&
+                (phoneNo == null || member.PhoneNo == phoneNo) &&
+                (mail == null || member.Mail == mail) &&
+                (coc == null || member.COC == coc))
+            {
+                searchList.Add(member);
+            }
+        }
+
+        return searchList;
+    }
+
+
+    //Filter
+    //A parameter must be provided and a property must not match the given criteria, then accept the member. Must meet all criteria.
+    //All parameters are optional.
+    public List<Member>? Filter(string? firstName = null, string? lastName = null, int? age = null, string? address = null,
+                                string? phoneNo = null, string? mail = null, bool? coc = null)
+    {
+        List<Member>? tempList = _memberRepo.Values.ToList();
+        List<Member>? filterList = new List<Member>();
+
+        foreach (Member member in tempList)
+        {
+            if ((firstName != null && member.FirstName != firstName) ||
                 (lastName != null && member.LastName != lastName) ||
                 (age != null && member.Age != age) ||
                 (address != null && member.Address != address) ||
@@ -76,25 +95,11 @@ public class MemberRepository
                 (mail != null && member.Mail != mail) ||
                 (coc != null && member.COC != coc))
             {
-                tempList.Remove(member);
+                filterList.Add(member);
             }
         }
 
-        return tempList;
-    }
-
-
-    public List<Member>? FilterByAge(string age)
-    {
-        List<Member>? tempList = null;
-        foreach (KeyValuePair<int, Member> member in _memberRepo)
-        {
-            if (member.Value.Age != age)
-            {
-                tempList.Add(member.Value);
-            }
-        }
-        return tempList;
+        return filterList ;
     }
 
 }

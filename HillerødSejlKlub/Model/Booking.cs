@@ -8,11 +8,11 @@ namespace HSKlib.Model
     public class Booking
     {
         //Instance fields
+        
         private DateOnly _date;
         private TimeOnly _fromTime;
         private TimeOnly _toTime;
-        private Member _bookingMember;
-        private Boat _bookedBoat;
+        private static int nextId = 1;
 
 
         //Properties
@@ -36,10 +36,11 @@ namespace HSKlib.Model
             get { return _fromTime; }
             set
             {
-                if (FromTime >= ToTime)
+                if (value >= ToTime)
                 {
-                    throw new BookingRegistrationException("Start Time has to start before end time");
+                    throw new BookingRegistrationException($"{value} has to start before end time");
                 }
+                _fromTime = value;
             }
         }
 
@@ -48,48 +49,58 @@ namespace HSKlib.Model
         { 
             get { return _toTime; }
             set
-            {
-                if (ToTime <= FromTime)
+            { 
+                if (value <= FromTime)
                 {
-                    throw new BookingRegistrationException("End time can not end before start time");
+                    throw new BookingRegistrationException($"{value} can not end before start time");
                 }
+                _toTime = value;
             } 
         }
+        
         public Member BookingMember { get; set; }
         public Boat BookedBoat { get; set; }
+        public int Id { get; }
 
         //Constructor
-        public Booking(DateOnly date, TimeOnly fromTime, TimeOnly toTime, Member bookingMember, Boat bookedBoat)
+        public Booking(DateOnly date, TimeOnly toTime, TimeOnly fromTime, Member bookingMember, Boat bookedBoat)
         {
+            Id = nextId++;
             Date = date;
-            FromTime = fromTime;
             ToTime = toTime;
-            BookingMember = bookingMember;
+            FromTime = fromTime;
+            BookingMember = bookingMember; 
             BookedBoat = bookedBoat;
 
         }
 
         //Methods
 
-        //public bool AgeRequirementMet()
-        //{
+        public bool AgeRequirementMet()
+        {
+            return BookingMember.Age >= BookedBoat.AgeRequirement;
+        }
 
-        //}
+        public bool COCRequiremenMet()
+        {
+            return BookingMember.COC != BookedBoat.RequireCOC;
+        }
 
-        //public bool COCRequiremenMet() 
-        //{
-
-        //}
-
-        //public bool ConfirmBooking()
-        //{
-
-        //}
+        //Checks if the booking lives up to the requirements
+        public bool ConfirmBooking()
+        {
+            if (!AgeRequirementMet() && !COCRequiremenMet())
+            {
+                throw new BookingRegistrationException("Member does not meet the age requirement nor does member have a COC.");
+            }
+            return true;
+           
+        }
 
         //ToString method
         public override string ToString()
         {
-            return $"Bookings: {Date}, {FromTime}, {ToTime}, {BookingMember}, {BookedBoat}";
+            return $"Bookings: {Id}, {Date}, {ToTime}, {FromTime}, {BookingMember}, {BookedBoat}";
         }
     }
 }

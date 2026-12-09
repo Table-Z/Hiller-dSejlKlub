@@ -157,11 +157,18 @@ public abstract class Boat
     //Checks whether it is booked or there is a repair that makes it unable to sail
     public bool IsAvailable
     {
-        get { return _isAvailable; }
+        get
+        {
+            foreach (Repair repair in _repairLog)
+            {
+                if(repair.Status == RepairStatus.NeedsRepair || repair.Status == RepairStatus.RepairOnGoing)
+                {
+                    return false;
+                }
+            }
+            return true;
+        }
     }
-    //public List<Maintenance> MaintenanceLog { get; set; }
-
-
     public Boat(string model, string hullMaterial, string name, string buildYear,
                 string sailNumber, string winNo, int size, bool requireCOC, int ageRequirement)
     {
