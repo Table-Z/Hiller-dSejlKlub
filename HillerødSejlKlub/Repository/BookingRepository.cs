@@ -8,25 +8,49 @@ namespace HSKlib.Repository
 {
     public class BookingRepository : IBookingRepository
     {
+        List<Booking> _bookingRepo = new List<Booking>();
 
-        public void Add(Booking entry)
+
+        //Don't know if I did it right
+
+        public void Add(Booking booking)
         {
-            throw new NotImplementedException();
+            _bookingRepo.Add(booking);
         }
 
         public void Delete(int id)
         {
-            throw new NotImplementedException();
+            Booking booking = Get(id);
+            {
+                _bookingRepo.Remove(booking);
+            }
+        }
+        public void Update(int id, Booking booking)
+        {
+            Booking bookingToUpdate = Get(id);
+            {
+                _bookingRepo.Remove(bookingToUpdate);
+                _bookingRepo.Add(booking);
+            }
+        }
+        public Booking? Get(int id)
+        {
+            foreach (Booking booking in _bookingRepo)
+            {
+                if (booking.Id == id) return booking;
+            }
+            return null;
         }
 
-        public Booking Get(int id)
+        public List<Booking> GetByOverDeadline()
         {
-            throw new NotImplementedException();
+            foreach (Booking booking in _bookingRepo)
+            {
+                Console.WriteLine(booking);
+            }
+            return null;
         }
 
-        public void Update(int id, Booking entry)
-        {
-            throw new NotImplementedException();
-        }
+        
     }
 }
