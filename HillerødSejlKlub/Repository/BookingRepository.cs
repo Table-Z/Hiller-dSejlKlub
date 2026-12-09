@@ -42,6 +42,15 @@ namespace HSKlib.Repository
             return null;
         }
 
+        public List<Booking> GetAll()
+        {
+            foreach (Booking booking in _bookingRepo)
+            {
+                Console.WriteLine(booking);
+            }
+            return null;
+        }
+
         public void GetByOverDeadline()
         {
             TimeOnly currentTime = TimeOnly.FromDateTime(DateTime.Now);

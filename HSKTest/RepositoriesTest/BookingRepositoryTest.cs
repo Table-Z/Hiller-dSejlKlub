@@ -7,23 +7,81 @@ using HSKlib.Repository;
 
 namespace HSKTest.RepositoriesTest
 {
-    //[TestClass]
-    //public class BookingRepositoryTest
-    //{
-    //    BookingRepository? testRepository;
-    //    Booking? testBooking1;
-    //    Booking? testBooking2;
-
-
-    //    [TestInitialize]
-
+    [TestClass]
+    public class BookingRepositoryTest
+    {
+        BookingRepository? testRepository;
+        Member? testMember;
+        SailBoat? testSail;
+        Booking? testBooking1;
+        Booking? testBooking2;
         
 
-    //    //public void TestInitialize()
-    //    //{
-    //    //    testRepository = new BookingRepository();
-    //    //    testBooking1 = new Booking(new DateOnly(2026, 12, 8), new TimeOnly(18, 30), new TimeOnly(10, 30), member7, sailBoat5)
-    //    //}
 
-    //}
+
+        [TestInitialize]
+
+        public void TestInitialize()
+        {
+            testRepository = new BookingRepository();
+            testMember = new Member("Louise", "Jensen", 30, "Holbækvej 234", "43235432", "louise.Jensen@example.com", true);
+            testSail = new SailBoat("Laserjolle", "fiberglass", "Bubmblebee", "2020", "DEN1234", "FGHIH12345D200", 423, true, 8, SailBoatType.LaserJolle);
+            testBooking1 = new Booking(new DateOnly(2026, 12, 9), new TimeOnly(18, 30), new TimeOnly(10, 30), testMember, testSail);
+            testBooking2 = new Booking(new DateOnly(2026, 12, 9), new TimeOnly(18, 0), new TimeOnly(10, 30), testMember, testSail);
+
+
+        }
+
+        [TestMethod]
+
+        public void TestAdd()
+        {
+            int expected = 2;
+
+            testRepository.Add(testBooking1);
+            testRepository.Add(testBooking2);
+
+            int actual = testRepository.GetAll().Count();
+
+            Assert.AreEqual(expected, actual);
+
+        }
+
+        public void TestRemove()
+        {
+            int expected = 0;
+
+            testRepository.Add(testBooking1);
+            testRepository.Delete(testBooking1.Id);
+
+            int actual = testRepository.GetAll().Count();
+
+            Assert.AreEqual(expected, actual);
+            
+        }
+
+        public void TestUpdate()
+        {
+            Booking expected = testBooking2;
+
+            testRepository.Add(testBooking1);
+            testRepository.Update(testBooking1.Id, testBooking2);
+
+            Booking actual = testRepository.Get(testBooking2.Id);
+
+            Assert.AreEqual(expected, actual);
+        }
+
+        public void TestGet()
+        {
+            Booking expected = testBooking1;
+
+            testRepository.Add(testBooking1);
+
+            Booking actual = testRepository.Get(testBooking1.Id);
+
+            Assert.AreEqual(expected, actual);
+        }
+
+    }
 }
