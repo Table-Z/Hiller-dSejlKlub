@@ -42,24 +42,21 @@ namespace HSKlib.Model
                 _reparation = value;
             } 
         }
-        public DateOnly ReparationDate { get; set; }
+        public DateOnly? ReparationDate { get; set; }
         public RepairStatus Status { get; set; }
-        public Boat Boat { get; set; }
 
-        public Repair (DateOnly registrationDate, string reparation, Boat boat)
+        public Repair (string reparation)
         {
-            DateOnly standard = new DateOnly(1111, 11, 11);
-            RegistrationDate = registrationDate;
+            RegistrationDate = DateOnly.FromDateTime(DateTime.Now);
             Reparation = reparation;
             Status = RepairStatus.NeedsRepair;
-            ReparationDate = standard; 
-            Boat = boat;
+            ReparationDate = null; 
             Id = nextId++;
         }
 
         public override string ToString()
         {
-            return $"Repair ID: {Id}\n|Boat ID: {Boat.Id}\n|Registration date: {RegistrationDate}\n|Reparation: {Reparation}\n|Reparation date: {ReparationDate}\n|Repair status: {Status}\n";
+            return $"Repair ID: {Id}\n|Registration date: {RegistrationDate}\n|Reparation: {Reparation}\n|Reparation date: {ReparationDate}\n|Repair status: {Status}\n";
         }
 
         public string ChangeRepairStatus(int id)

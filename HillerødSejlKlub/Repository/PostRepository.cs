@@ -42,6 +42,7 @@ namespace HSKlib.Repository
            }
             return null;
         }
+        //Gets a post based on if the description contains a specific keyword
         public Post GetByDescription(string searchDescription)
         {
             foreach (var post in _posts)

@@ -16,7 +16,7 @@ public abstract class Boat
     private string _model;
     private string _hullMaterial;
     private string _name;
-    List<Repair> _repairLog = new List<Repair>();
+    private List<Repair> _repairLog = new List<Repair>();
 
     public int Id { get; }
     public bool RequireCOC { get; set; }
@@ -187,9 +187,9 @@ public abstract class Boat
     public abstract override string ToString();
 
     //Adds repair to a boat
-    public void AddRepairToBoat(Repair repair)
+    public void AddRepairToBoat(string reparation)
     {
-        _repairLog.Add(repair);
+        _repairLog.Add(new Repair(reparation));
     }
 
     //Gets the RepairLog for a boat
