@@ -25,10 +25,10 @@ namespace HSKTest.RepositoriesTest
         {
             int expected = 2;
 
-            testRepository.Create(testSail);
-            testRepository.Create(testMotor);
+            testRepository.Add(testSail);
+            testRepository.Add(testMotor);
 
-            int actual = testRepository.BoatRepo.Count();
+            int actual = testRepository.GetAll().Count();
 
             Assert.AreEqual(expected, actual);
 
@@ -38,10 +38,10 @@ namespace HSKTest.RepositoriesTest
         {
             int expected = 0;
 
-            testRepository.Create(testSail);
+            testRepository.Add(testSail);
             testRepository.Delete(testSail.Id);
 
-            int actual = testRepository.BoatRepo.Count();
+            int actual = testRepository.GetAll().Count();
 
             Assert.AreEqual(expected, actual);
 
@@ -52,7 +52,7 @@ namespace HSKTest.RepositoriesTest
         {
             Boat expected = testMotor;
 
-            testRepository.Create(testSail);
+            testRepository.Add(testSail);
             testRepository.Update(testSail.Id, testMotor);
 
             Boat actual = testRepository.Get(testMotor.Id);
@@ -65,7 +65,7 @@ namespace HSKTest.RepositoriesTest
         {
             Boat expected = testSail;
 
-            testRepository.Create(testSail);
+            testRepository.Add(testSail);
 
             Boat actual = testRepository.Get(testSail.Id);
 
