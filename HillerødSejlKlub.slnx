@@ -1,5 +1,6 @@
 <Solution>
   <Project Path="HillerødSejlKlub/HSKlib.csproj" />
   <Project Path="HSKApp/HSKApp.csproj" Id="2320f5e8-80e2-4c2c-a798-ec5cd3e9ebea" />
+  <Project Path="HSKFront/HSKFront.vbproj" Id="5db63a8d-1281-4bfd-bd5b-5065c627c064" />
   <Project Path="HSKTest/HSKTest.csproj" Id="cdaf2aaf-cb2d-493e-a90e-1bc2bc53f784" />
 </Solution>
