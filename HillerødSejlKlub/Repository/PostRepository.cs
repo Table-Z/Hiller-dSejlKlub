@@ -6,7 +6,7 @@ using System.Text;
 
 namespace HSKlib.Repository
 {
-    public class PostRepository : IBlogRepository
+    public class PostRepository : IPostRepository
     {
         List<Post> _posts = new List<Post>();
 
