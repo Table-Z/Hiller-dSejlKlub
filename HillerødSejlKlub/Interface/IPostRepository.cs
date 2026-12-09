@@ -2,7 +2,7 @@
 
 namespace HSKlib.Interface;
 
-public interface IBlogRepository
+public interface IPostRepository
 {
     void Add(Post entry);
     Post Get(Post entry);
