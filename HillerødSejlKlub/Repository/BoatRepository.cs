@@ -11,7 +11,7 @@ public class BoatRepository : IBoatRepository
 
     public void Add(Boat boat)
     {
-        _boatRepo.Add(boat.Id, boat);
+        _boatRepo.TryAdd(boat.Id, boat);
     }
     public void Delete(int id)
     {

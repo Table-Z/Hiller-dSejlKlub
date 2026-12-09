@@ -42,13 +42,17 @@ namespace HSKlib.Repository
             return null;
         }
 
-        public List<Booking> GetByOverDeadline()
+        public void GetByOverDeadline()
         {
+            TimeOnly currentTime = TimeOnly.FromDateTime(DateTime.Now);
+
             foreach (Booking booking in _bookingRepo)
             {
-                Console.WriteLine(booking);
+                if (booking.ToTime < currentTime)
+                {
+                    Console.WriteLine(booking);
+                }
             }
-            return null;
         }
 
         
