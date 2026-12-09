@@ -7,16 +7,56 @@ using System.Text;
 
 namespace HSKTest.ModelTest
 {
-    //public class BookingTest
-    //{
-    //    [TestMethod]
+    public class BookingTest
+    {
+        [TestMethod]
 
-    //    //public void TestExceptions()
-    //    //{
-    //    //    DateOnly testDateOnly = DateOnly.FromDateTime(DateTime.Now);
-    //    //    Booking testBooking = new Booking(new DateOnly(2026, 12, 8), new TimeOnly(18, 30), new TimeOnly(10, 30), member7, sailBoat5));
+        public void TestExceptions()
+        {
+            Member testMember7 = new Member("Louise", "Jacobsen", 27, "Ringstedgade 5", "98324583", "louise.jaconsen@example.com", true);
+            SailBoat testSailBoat5 = new SailBoat("Wayfarer", "fiberglass", "Farfarer", "2019", "DEN5543", "FGHIJ12345D123", 483, false, 8, SailBoatType.Wayfarer);
+            DateOnly testDateOnly = DateOnly.FromDateTime(DateTime.Now);
+            TimeOnly testFromTime = TimeOnly.FromDateTime(DateTime.Now);
+            TimeOnly testToTime = TimeOnly.FromDateTime(DateTime.Now);
+            Booking testBooking = new Booking(testDateOnly, testFromTime, testToTime, testMember7, testSailBoat5);
 
-    //    //    Assert.ThrowsExactly<BookingRegistrationException>(() => testBooking.Date = )
-    //    //}
-    //}
+            Assert.ThrowsExactly<BookingRegistrationException>(() => testBooking.Date = DateOnly.FromDateTime(DateTime.Now.AddDays(2)));
+            Assert.ThrowsExactly<BookingRegistrationException>(() => testBooking.FromTime = TimeOnly.FromDateTime(DateTime.Now.AddHours(14)));
+            Assert.ThrowsExactly<BookingRegistrationException>(() => testBooking.ToTime = TimeOnly.FromDateTime(DateTime.Now.AddHours(12)));
+            Assert.ThrowsExactly<BookingRegistrationException>(() => testBooking.BookingMember = default);
+            Assert.ThrowsExactly<BookingRegistrationException>(() => testBooking.BookedBoat = default);
+        }
+
+        [TestMethod]
+
+        public void TestConfirmBooking()
+        {
+            Member member6 = new Member("Erik", "Hansen", 30, "Vestergade 2", "63654932", "erik.hansen@example.com", true);
+            SailBoat sailBoat4 = new SailBoat("Laserjolle", "fiberglass", "Laserfocus", "2020", "DEN2353", "ABCDE12345C400", 423, false, 8, SailBoatType.LaserJolle);
+            DateOnly testDateOnly = DateOnly.FromDateTime(DateTime.Now);
+            TimeOnly testFromTime = TimeOnly.FromDateTime(DateTime.Now);
+            TimeOnly testToTime = TimeOnly.FromDateTime(DateTime.Now);
+            Booking testConfirmBooking = new Booking(testDateOnly, testFromTime, testToTime, member6, sailBoat4);
+
+            bool result = testConfirmBooking.ConfirmBooking();
+
+            Assert.IsTrue(result);
+
+
+        }
+
+        public void TestAgeRequirementNotMet()
+        {
+            Member member7 = new Member("Emil", "Jensen", 3, "Østergade 5", "61254932", "emil.jensen@example.com", false);
+            SailBoat sailBoat5 = new SailBoat("Laserjolle", "fiberglass", "Prime", "2019", "DEN1234", "FGHIJ12345D200", 423, true, 8, SailBoatType.LaserJolle);
+            DateOnly testDateOnly = DateOnly.FromDateTime(DateTime.Now);
+            TimeOnly testFromTime = TimeOnly.FromDateTime(DateTime.Now);
+            TimeOnly testToTime = TimeOnly.FromDateTime(DateTime.Now);
+            Booking testAgeRequirementNotMet = new Booking(testDateOnly, testFromTime, testToTime, member7, sailBoat5);
+
+            bool result = testAgeRequirementNotMet.AgeRequirementMet();
+
+            Assert.IsFalse(result);
+        }
+    }
 }

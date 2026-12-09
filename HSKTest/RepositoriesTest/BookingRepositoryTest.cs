@@ -7,7 +7,7 @@ using HSKlib.Repository;
 
 namespace HSKTest.RepositoriesTest
 {
-    [TestClass]
+    //[TestClass]
     //public class BookingRepositoryTest
     //{
     //    BookingRepository? testRepository;
