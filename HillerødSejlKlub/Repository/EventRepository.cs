@@ -100,10 +100,11 @@ public class EventRepository : IEventRepository
     //Gets all posts
     public List<Event>? GetAll()
     {
-        foreach (Event entry in _events)
+        List<Event>? allEvents = null;
+        if (_events != null)
         {
-            Console.WriteLine(entry);
+            allEvents = _events;
         }
-        return null;
+        return allEvents;
     }
 }

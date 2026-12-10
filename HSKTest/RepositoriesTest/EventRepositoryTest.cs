@@ -74,6 +74,7 @@ public class EventRepositoryTest
 
         Assert.AreEqual(expected, actual);
     }
+
     [TestMethod]
     public void TestGetAll()
     {
@@ -100,7 +101,7 @@ public class EventRepositoryTest
         testRepository.Add(testEvent3);
         testRepository.Add(testEvent4);
 
-        List<Event> tempList = testRepository.GetByBetweenDates(DateTime.Now.AddDays(3), DateTime.Now.AddDays(5));
+        List<Event> tempList = testRepository.GetByBetweenDates(DateTime.Now.AddDays(3), DateTime.Now.AddDays(7));
         int actual = tempList.Count;
 
         Assert.AreEqual(expected, actual);
