@@ -4,66 +4,63 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace HSKlib.Repository
+namespace HSKlib.Repository;
+
+public class BookingRepository : IBookingRepository
 {
-    public class BookingRepository : IBookingRepository
+    List<Booking> _bookingRepo = new List<Booking>();
+
+
+    //Don't know if I did it right
+
+    public void Add(Booking booking)
     {
-        List<Booking> _bookingRepo = new List<Booking>();
+        _bookingRepo.Add(booking);
+    }
 
-
-        //Don't know if I did it right
-
-        public void Add(Booking booking)
+    public void Delete(int id)
+    {
+        Booking booking = Get(id);
         {
+            _bookingRepo.Remove(booking);
+        }
+    }
+    public void Update(int id, Booking booking)
+    {
+        Booking bookingToUpdate = Get(id);
+        {
+            _bookingRepo.Remove(bookingToUpdate);
             _bookingRepo.Add(booking);
         }
+    }
+    public Booking? Get(int id)
+    {
+        foreach (Booking booking in _bookingRepo)
+        {
+            if (booking.Id == id) return booking;
+        }
+        return null;
+    }
 
-        public void Delete(int id)
+    public List<Booking> GetAll()
+    {
+        foreach (Booking booking in _bookingRepo)
         {
-            Booking booking = Get(id);
-            {
-                _bookingRepo.Remove(booking);
-            }
+            Console.WriteLine(booking);
         }
-        public void Update(int id, Booking booking)
-        {
-            Booking bookingToUpdate = Get(id);
-            {
-                _bookingRepo.Remove(bookingToUpdate);
-                _bookingRepo.Add(booking);
-            }
-        }
-        public Booking? Get(int id)
-        {
-            foreach (Booking booking in _bookingRepo)
-            {
-                if (booking.Id == id) return booking;
-            }
-            return null;
-        }
+        return null;
+    }
 
-        public List<Booking> GetAll()
+    public void GetByOverDeadline()
+    {
+        TimeOnly currentTime = TimeOnly.FromDateTime(DateTime.Now);
+
+        foreach (Booking booking in _bookingRepo)
         {
-            foreach (Booking booking in _bookingRepo)
+            if (booking.ToTime < currentTime)
             {
                 Console.WriteLine(booking);
             }
-            return null;
         }
-
-        public void GetByOverDeadline()
-        {
-            TimeOnly currentTime = TimeOnly.FromDateTime(DateTime.Now);
-
-            foreach (Booking booking in _bookingRepo)
-            {
-                if (booking.ToTime < currentTime)
-                {
-                    Console.WriteLine(booking);
-                }
-            }
-        }
-
-        
-    }
+    }   
 }

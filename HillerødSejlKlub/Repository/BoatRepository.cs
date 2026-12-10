@@ -15,40 +15,61 @@ public class BoatRepository : IBoatRepository
     }
     public void Delete(int id)
     {
-        _boatRepo.Remove(id);
+        if (_boatRepo.ContainsKey(id))
+        {
+            _boatRepo.Remove(id);
+        }
     }
     public void Update(int id, Boat boat)
     {
-        _boatRepo.Remove(id);
-        _boatRepo.Add(id, boat);
+        if (_boatRepo.ContainsKey(id))
+        {
+            _boatRepo.Remove(id);
+            _boatRepo.Add(boat.Id, boat);
+        }
     }
-    public Boat Get(int id)
+    public Boat? Get(int id)
     {
-        return _boatRepo[id];
+        Boat? boat = null;
+        if (_boatRepo.ContainsKey(id))
+        {
+            boat = _boatRepo[id];
+        }    
+        return boat;
     }
-    public List<Boat> GetAll()
+    public List<Boat>? GetAll()
     {
-        return _boatRepo.Values.ToList();
+        List<Boat>? allBoats = null;
+        if (_boatRepo != null)
+        {
+            allBoats = _boatRepo.Values.ToList();
+        }
+        return allBoats;
     }
 
     //Returns a list of either all available or all unavailable boats.
     public List<Boat>? IsAvailable(bool availability)
     {
         List<Boat> tempList = new List<Boat>();
-        foreach(Boat boat in GetAll())
+        List<Boat>? allBoats = GetAll();
+
+        if (allBoats != null)
         {
-            if (availability == true)
+            foreach(Boat boat in allBoats)
             {
-                if (boat.IsAvailable == true)
+                if (availability == true)
                 {
-                    tempList.Add(boat);
+                    if (boat.IsAvailable == true)
+                    {
+                        tempList.Add(boat);
+                    }
                 }
-            }
-            else
-            {
-                if (boat.IsAvailable == false)
+                else
                 {
-                    tempList.Add(boat);
+                    if (boat.IsAvailable == false)
+                    {
+                        tempList.Add(boat);
+                    }
                 }
             }
         }
