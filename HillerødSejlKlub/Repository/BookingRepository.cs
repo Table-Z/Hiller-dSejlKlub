@@ -59,16 +59,18 @@ public class BookingRepository : IBookingRepository
 
 
     //Sees if booking is not back at booked return time
-    public void GetByOverDeadline()
+    public List<Booking> GetByOverDeadline()
         {
             TimeOnly currentTime = TimeOnly.FromDateTime(DateTime.Now);
+        List<Booking> tempList = new List<Booking>();
 
         foreach (Booking booking in _bookingRepo)
         {
             if (booking.ToTime < currentTime)
             {
-                Console.WriteLine(booking);
+                tempList.Add(booking);
             }
         }
+        return tempList;
     }   
 }
