@@ -1,5 +1,6 @@
 ﻿using HSKlib.Exceptions;
 using System.ComponentModel.DataAnnotations;
+using System.Net.NetworkInformation;
 
 namespace HSKlib.Model;
 
@@ -201,5 +202,21 @@ public abstract class Boat
         }
         return null;
     }
-    
+    public string ChangeRepairStatus(int id)
+    {
+        foreach (Repair repair in _repairLog)
+        {
+            if (repair.Id == id)
+                if (repair.Status == RepairStatus.NeedsRepair)
+                {
+                    repair.Status = RepairStatus.RepairOnGoing;
+                    repair.ReparationDate = DateOnly.FromDateTime(DateTime.Now);
+                }
+                else repair.Status = RepairStatus.RepairCompleted;
+                return $"Status has been changed to: {repair.Status}";
+        }
+        return null;
+        
+    }
+
 }
