@@ -39,12 +39,23 @@ namespace HSKTest.ModelTest
 
             Booking testConfirmBooking = new Booking(dateOnly, testFromTime, testToTime, member6, sailBoat4);
 
-            //bool result = testConfirmBooking.ConfirmBooking();
+            bool result = testConfirmBooking.ConfirmBooking();
 
-            //Assert.IsTrue(result);
+            Assert.IsTrue(result);
 
-            
-                
+            sailBoat4.AgeRequirement = 32;
+
+            result = testConfirmBooking.ConfirmBooking();
+
+            Assert.IsFalse(result);
+
+            sailBoat4.AgeRequirement = 8;
+            member6.COC = false;
+            sailBoat4.RequireCOC = true;
+
+            result = testConfirmBooking.ConfirmBooking();
+
+            Assert.IsFalse(result);
         }
 
         
