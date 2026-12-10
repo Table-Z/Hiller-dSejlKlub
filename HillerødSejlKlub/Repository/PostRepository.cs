@@ -15,19 +15,46 @@ public class PostRepository : IPostRepository
         _posts.Add(post);
     }
 
-    public void Delete(Post post)
+    public void Delete(int id)
     {
-        _posts.Remove(post);
+        foreach (Post entry in _posts)
+        {
+            if (entry.Id == id)
+            {
+                _posts.Remove(entry);
+                break;
+            }
+        }
     }
 
-    public void Update(Post updateEntry, Post newEntry)
+    public void Update(int updatePost, Post newPost)
     {
-        _posts.Remove(updateEntry);
-        _posts.Add(newEntry);
+        Post? postToUpdate = null;
+        foreach (Post entry in _posts)
+        {
+            if (entry.Id == updatePost)
+            {
+                postToUpdate = entry;
+            }
+        }
+        if (postToUpdate != null)
+        {
+            _posts.Remove(postToUpdate);
+            _posts.Add(newPost);
+        }
+
     }
-    public Post? Get(Post post)
+    public Post? Get(int id)
     {
-        return null;
+        Post? postToGet = null;
+        foreach (Post entry in _posts)
+        {
+            if (entry.Id == id)
+            {
+                postToGet = entry;
+            }
+        }
+        return postToGet;
     }
 
     //Gets a post based on the title 
@@ -56,12 +83,13 @@ public class PostRepository : IPostRepository
     }
 
     //Gets all posts
-    public List<Post> GetAll()
+    public List<Post>? GetAll()
     {
-        foreach (Post post in _posts)
+        List<Post>? allPost = null;
+        if (_posts != null)
         {
-            Console.WriteLine(post);
+            allPost = _posts;
         }
-        return null;
+        return allPost;
     }
 }

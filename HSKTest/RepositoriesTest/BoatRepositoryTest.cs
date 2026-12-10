@@ -72,32 +72,89 @@ namespace HSKTest.RepositoriesTest
         [TestMethod]
         public void TestGet()
         {
-            Boat expected = testSail;
+            Boat expected = testSail1;
 
-            testRepository.Add(testSail);
+            testRepository.Add(testSail1);
 
-            Boat actual = testRepository.Get(testSail.Id);
+            Boat actual = testRepository.Get(testSail1.Id);
 
             Assert.AreEqual(expected, actual);
         }
         [TestMethod]
         public void TestGetAll()
         {
+            int expected = 6;
+
+            testRepository.Add(testSail1);
+            testRepository.Add(testSail2);
+            testRepository.Add(testSail3);
+            testRepository.Add(testMotor1);
+            testRepository.Add(testMotor2);
+            testRepository.Add(testMotor3);
+
+            int actual = testRepository.GetAll().Count;
+
+            Assert.AreEqual(expected, actual);
 
         }
         [TestMethod]
         public void TestIsAvailable()
         {
+            int expected = 2;
+
+            testSail1.AddRepairToBoat("minor fixes");
+            testSail2.AddRepairToBoat("minor fixes");
+            testMotor1.AddRepairToBoat("minor fixes");
+            testMotor3.AddRepairToBoat("minor fixes");
+
+            testRepository.Add(testSail1);
+            testRepository.Add(testSail2);
+            testRepository.Add(testSail3);
+            testRepository.Add(testMotor1);
+            testRepository.Add(testMotor2);
+            testRepository.Add(testMotor3);
+
+            List<Boat> tempList = testRepository.IsAvailable(true);
+            int actual = tempList.Count;
+
+            Assert.AreEqual(expected, actual);
 
         }
         [TestMethod]
         public void TestSearch()
         {
 
+            int expected = 2;
+
+            testRepository.Add(testSail1);
+            testRepository.Add(testSail2);
+            testRepository.Add(testSail3);
+            testRepository.Add(testMotor1);
+            testRepository.Add(testMotor2);
+            testRepository.Add(testMotor3);
+
+            List<Boat> tempList = testRepository.Search(false, null, SailBoatType.OptimistJolle, null);
+            int actual = tempList.Count;
+
+            Assert.AreEqual(expected, actual); 
         }
         [TestMethod]
         public void TestFilter()
         {
+
+            int expected = 4;
+
+            testRepository.Add(testSail1);
+            testRepository.Add(testSail2);
+            testRepository.Add(testSail3);
+            testRepository.Add(testMotor1);
+            testRepository.Add(testMotor2);
+            testRepository.Add(testMotor3);
+
+            List<Boat> tempList = testRepository.Filter(false, null, SailBoatType.OptimistJolle, null);
+            int actual = tempList.Count;
+
+            Assert.AreEqual(expected, actual);
 
         }
     }

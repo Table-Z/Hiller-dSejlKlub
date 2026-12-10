@@ -19,13 +19,28 @@ public class RepairTest
     [TestMethod]
     public void TestChangeRepairStatus()
     {
-        DateOnly testDateOnly = DateOnly.FromDateTime(DateTime.Now);
         Boat testBoat = new SailBoat("model", "aluminium", "Jenny", "2020", "ABC1234", "ABABC12345A112", 15, true, 10, SailBoatType.EuropaJolle);
-        Repair testRepair = new Repair("New coat of paint");
+        testBoat.AddRepairToBoat("paint");
 
-        testRepair.ChangeRepairStatus(1);
+        testBoat.ChangeRepairStatus(1);
+
         var expected = RepairStatus.RepairOnGoing;
-        var actual = testRepair.Status;
+        var testRepairLog = testBoat.GetRepairLog();
+
+        Assert.IsNotNull(testRepairLog, "GetRepairLog returned null.");
+
+        Repair targetRepair = null;
+        foreach (Repair testRepair in testRepairLog)
+        {
+            if (testRepair.Id == 1)
+            {
+                targetRepair = testRepair;
+                break;
+            }
+        }
+
+        Assert.IsNotNull(targetRepair, "Repair with Id 1 was not found in RepairLog");
+        var actual = targetRepair.Status;
 
         Assert.AreEqual(expected, actual);
     }

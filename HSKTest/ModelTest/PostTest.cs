@@ -9,10 +9,8 @@ public class PostTest
     [TestMethod]
     public void TestExceptions()
     {
-        DateOnly testDateOnly = DateOnly.FromDateTime(DateTime.Now);
-        Post testPost = new Post(testDateOnly, "Funeral", "We all gather here today", "/uploads/test.png");
+        Post testPost = new Post("Funeral", "We all gather here today", "/uploads/test.png");
 
-        Assert.ThrowsExactly<PostCreationException>(() => testPost.CreationDate = DateOnly.FromDateTime(DateTime.Now.AddDays(5)));
         Assert.ThrowsExactly<PostCreationException>(() => testPost.Title = default);
         Assert.ThrowsExactly<PostCreationException>(() => testPost.Description = default);
         Assert.ThrowsExactly<PostCreationException>(() => testPost.Description = "We gather in quiet sorrow to honor a cherished life, sharing memories that will stay in our hearts forever. " +

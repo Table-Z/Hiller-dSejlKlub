@@ -10,23 +10,26 @@ namespace HSKTest.RepositoriesTest;
 public class PostRepositoryTest
 {
     PostRepository? testRepository;
-    Post? testPost;
-    Event? testEvent;
+    Post? testPost1;
+    Post? testPost2;
+    Post? testPost3;
+    Post? testPost4;
 
     [TestInitialize]
     public void TestInitialize()
     {
         testRepository = new PostRepository();
-        testPost = new Post(new DateOnly(2026,12,9), "Title1","Description1", "img.png");
-        testEvent = new Event(DateTime.Now.AddDays(10),new DateOnly(2026, 12, 9), "Title2", "Description2", "img.png");
+        testPost1 = new Post("Title1", "Description1", "img.png");
+        testPost2 = new Post("Title2", "Description2", "img.png");
+        testPost3 = new Post("Title3", "Description3", "img.png");
+        testPost4 = new Post("Title4", "Description4", "img.png");
     }
     [TestMethod]
     public void TestAdd()
     {
-        int expected = 2;
+        int expected = 1;
 
-        testRepository.Add(testPost);
-        testRepository.Add(testEvent);
+        testRepository.Add(testPost1);
 
         int actual = testRepository.GetAll().Count;
 
@@ -38,8 +41,8 @@ public class PostRepositoryTest
     {
         int expected = 0;
 
-        testRepository.Add(testPost);
-        testRepository.Delete(testPost);
+        testRepository.Add(testPost1);
+        testRepository.Delete(testPost1.Id);
 
         int actual = testRepository.GetAll().Count;
 
@@ -50,12 +53,12 @@ public class PostRepositoryTest
     [TestMethod]
     public void TestUpdate()
     {
-        Post expected = testPost;
+        Post expected = testPost2;
 
-        testRepository.Add(testEvent);
-        testRepository.Update(testEvent, testPost);
+        testRepository.Add(testPost1);
+        testRepository.Update(testPost1.Id, testPost2);
 
-        Post actual = testRepository.Get(testPost);
+        Post actual = testRepository.Get(testPost2.Id);
 
         Assert.AreEqual(expected, actual);
 
@@ -63,27 +66,56 @@ public class PostRepositoryTest
     [TestMethod]
     public void TestGet()
     {
-        Post expected = testPost;
+        Post expected = testPost1;
 
-        testRepository.Add(testPost);
+        testRepository.Add(testPost1);
 
-        Post actual = testRepository.Get(testPost);
+        Post actual = testRepository.Get(testPost1.Id);
 
         Assert.AreEqual(expected, actual);
     }
     [TestMethod]
-    public void GetAll()
+    public void TestGetAll()
     {
+        int expected = 4;
+
+        testRepository.Add(testPost1);
+        testRepository.Add(testPost2);
+        testRepository.Add(testPost3);
+        testRepository.Add(testPost4);
+
+        int actual = testRepository.GetAll().Count;
+
+        Assert.AreEqual(expected, actual);
 
     }
     [TestMethod]
     public void GetByTitle()
     {
+        Post expected = testPost3;
 
+        testRepository.Add(testPost1);
+        testRepository.Add(testPost2);
+        testRepository.Add(testPost3);
+        testRepository.Add(testPost4);
+
+        Post actual = testRepository.GetByTitle("Title3");
+
+        Assert.AreEqual(expected, actual);
     }
     [TestMethod]
     public void GetByDescription()
     {
+        Post expected = testPost2;
+
+        testRepository.Add(testPost1);
+        testRepository.Add(testPost2);
+        testRepository.Add(testPost3);
+        testRepository.Add(testPost4);
+
+        Post actual = testRepository.GetByDescription("Description2");
+
+        Assert.AreEqual(expected, actual);
 
     }
 }
