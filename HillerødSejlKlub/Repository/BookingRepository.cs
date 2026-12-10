@@ -4,11 +4,11 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace HSKlib.Repository
+namespace HSKlib.Repository;
+
+public class BookingRepository : IBookingRepository
 {
-    public class BookingRepository : IBookingRepository
-    {
-        List<Booking> _bookingRepo = new List<Booking>();
+    List<Booking> _bookingRepo = new List<Booking>();
 
 
         public void Add(Booking booking)
@@ -62,15 +62,12 @@ namespace HSKlib.Repository
         {
             TimeOnly currentTime = TimeOnly.FromDateTime(DateTime.Now);
 
-            foreach (Booking booking in _bookingRepo)
+        foreach (Booking booking in _bookingRepo)
+        {
+            if (booking.ToTime < currentTime)
             {
-                if (booking.ToTime < currentTime)
-                {
-                    Console.WriteLine(booking);
-                }
+                Console.WriteLine(booking);
             }
         }
-
-        
-    }
+    }   
 }
