@@ -5,7 +5,7 @@ namespace HSKlib.Interface;
 public interface IBoatRepository
 {
     void Add(Boat entry);
-    Boat Get(int id);
+    Boat? Get(int id);
     void Update(int id, Boat entry);
     void Delete(int id);
 }
