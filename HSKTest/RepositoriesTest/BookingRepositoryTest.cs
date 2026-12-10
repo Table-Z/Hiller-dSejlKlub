@@ -83,9 +83,17 @@ namespace HSKTest.RepositoriesTest
             Assert.AreEqual(expected, actual);
         }
         [TestMethod]
-        public void GetByOverDeadline()
+        public void TestGetByOverDeadline()
         {
+            int expected = 0;
+            if (testBooking1.ToTime < TimeOnly.FromDateTime(DateTime.Now)) { expected++; }
+            if (testBooking2.ToTime < TimeOnly.FromDateTime(DateTime.Now)) { expected++; }
 
-        }
+            List<Booking> testDeadLine = testRepository.GetByOverDeadline();
+
+            int actual = testDeadLine.Count;
+
+            Assert.AreEqual(expected, actual);
+        } 
     }
 }
