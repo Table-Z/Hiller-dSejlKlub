@@ -53,7 +53,7 @@ namespace HSKlib.Model
                 _imagePath = value;
             }
         }
-        public int Id { get; set;  }
+        public int Id { get; }
 
         //Constructor
         public Post (string title, string description, string imagePath)

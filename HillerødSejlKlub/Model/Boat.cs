@@ -1,5 +1,6 @@
 ﻿using HSKlib.Exceptions;
 using System.ComponentModel.DataAnnotations;
+using System.Diagnostics;
 using System.Net.NetworkInformation;
 
 namespace HSKlib.Model;
@@ -190,7 +191,17 @@ public abstract class Boat
     //Adds repair to a boat
     public void AddRepairToBoat(string reparation)
     {
-        _repairLog.Add(new Repair(reparation));
+        int highestId = 0;
+        foreach (Repair existingRepair in _repairLog)
+        {
+            if (existingRepair.Id > highestId)
+            {
+                highestId = existingRepair.Id;
+            }
+        }
+        int newId = highestId + 1;
+        Repair repair = new Repair(newId, reparation);
+        _repairLog.Add(repair);
     }
 
     //Gets the RepairLog for a boat
@@ -202,6 +213,8 @@ public abstract class Boat
         }
         return _repairLog;
     }
+    
+    //Changes status for the repair
     public string ChangeRepairStatus(int id)
     {
         foreach (Repair repair in _repairLog)

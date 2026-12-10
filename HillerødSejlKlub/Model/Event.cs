@@ -68,7 +68,7 @@ namespace HSKlib.Model
             }
         }
 
-        public int Id { get; set;  }
+        public int Id { get; }
 
         //List of participants.
         public List<Member> Participants = new List<Member>();
