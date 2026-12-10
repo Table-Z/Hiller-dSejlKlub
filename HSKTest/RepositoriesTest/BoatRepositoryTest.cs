@@ -34,7 +34,7 @@ namespace HSKTest.RepositoriesTest
 
         }
         [TestMethod]
-        public void TestRemove()
+        public void TestDelete()
         {
             int expected = 0;
 
@@ -70,6 +70,25 @@ namespace HSKTest.RepositoriesTest
             Boat actual = testRepository.Get(testSail.Id);
 
             Assert.AreEqual(expected, actual);
+        }
+        [TestMethod]
+        public void TestGetAll()
+        {
+
+        }
+        [TestMethod]
+        public void TestIsAvailable()
+        {
+
+        }
+        [TestMethod]
+        public void TestSearch()
+        {
+
+        }
+        [TestMethod]
+        public void TestFilter()
+        {
 
         }
     }

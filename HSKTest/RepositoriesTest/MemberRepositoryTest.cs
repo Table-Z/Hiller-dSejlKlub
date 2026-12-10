@@ -34,7 +34,7 @@ public class MemberRepositoryTest
 
     }
     [TestMethod]
-    public void TestRemove()
+    public void TestDelete()
     {
         int expected = 0;
 
@@ -70,6 +70,20 @@ public class MemberRepositoryTest
         Member actual = testRepository.Get(testMember1.Id);
 
         Assert.AreEqual(expected, actual);
+    }
+    [TestMethod]
+    public void TestGetAll()
+    {
+
+    }
+    [TestMethod]
+    public void TestSearch()
+    {
+
+    }
+    [TestMethod]
+    public void TestFilter()
+    {
 
     }
 }
