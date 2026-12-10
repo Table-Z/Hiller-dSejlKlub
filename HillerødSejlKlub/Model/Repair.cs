@@ -58,17 +58,5 @@ namespace HSKlib.Model
         {
             return $"Repair ID: {Id}\n|Registration date: {RegistrationDate}\n|Reparation: {Reparation}\n|Reparation date: {ReparationDate}\n|Repair status: {Status}\n";
         }
-
-        public string ChangeRepairStatus(int id)
-        {
-            if (Status == RepairStatus.NeedsRepair)
-            {
-                Status = RepairStatus.RepairOnGoing;
-                ReparationDate = DateOnly.FromDateTime(DateTime.Now);
-            }
-            else Status = RepairStatus.RepairCompleted;
-            
-            return $"Status has been changed to: {Status}";
-        }
     }
 }

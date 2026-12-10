@@ -7,9 +7,13 @@ using System.Text;
 
 namespace HSKlib.Model
 {
-    public class Event : Post
+    public class Event
     {
+        private string _title;
+        private string _description;
+        private string _imagePath;
         private DateTime _eventDate;
+        private static int nextId  = 1;
 
         //Checks if the date is in the past
         public DateTime EventDate 
@@ -23,19 +27,44 @@ namespace HSKlib.Model
                 _eventDate = value;
             } 
         }
+        public string Title
+        {
+            get { return _title; }
+            set { _title = value; }
+        }
+
+        public string Description
+        {
+            get { return _description; }
+            set { _description = value; }
+        }
+
+        public DateOnly CreationDate { get; set; }
+        public string ImagePath
+        {
+            get { return  _imagePath; }
+            set { _imagePath = value; }
+        }
+
+        public int Id { get; set;  }
 
         //List of participants.
         private List<Member> _participants = new List<Member>();
 
-        public Event (DateTime eventDate, DateOnly creationDate, string title, string description, string imagePath) : base (creationDate, title, description, imagePath)
+        public Event (DateTime eventDate, string title, string description, string imagePath)
         {
+            CreationDate = DateOnly.FromDateTime(DateTime.Now);
             EventDate = eventDate;
+            Title = title;
+            Description = description;
+            ImagePath = imagePath;
+            Id = nextId++;
         }
 
         //ToString Method
         public override string ToString()
         {
-            return $"Event:\n|Date of event: {EventDate}\n|Date of Creation: {CreationDate}\n|Title: {Title}\n|Description: {Description}\n|Participants: {_participants}\n|Image: {ImagePath}\n";
+            return $"Event Id: {Id}\n|Date of event: {EventDate}\n|Date of Creation: {CreationDate}\n|Title: {Title}\n|Description: {Description}\n|Image: {ImagePath}\n";
         }
 
         //Signs up members for event.

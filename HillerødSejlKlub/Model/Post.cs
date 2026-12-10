@@ -8,6 +8,7 @@ namespace HSKlib.Model
     public class Post
     {
         //instance fields
+        private static int nextId = 1;
         private DateOnly _creationDate;
         private string _title;
         private string _description;
@@ -63,20 +64,22 @@ namespace HSKlib.Model
                 _imagePath = value;
             }
         }
+        public int Id { get; set;  }
 
         //Constructor
-        public Post (DateOnly creationDate, string title, string description, string imagePath)
+        public Post (string title, string description, string imagePath)
         {
-            CreationDate = creationDate;
+            CreationDate = DateOnly.FromDateTime(DateTime.Now);
             Title = title;
             Description = description;
             ImagePath = imagePath;
+            Id = nextId++;
         }
 
         //ToString Method
         public override string ToString()
         {
-            return $"Post:\n|Date of creation: {CreationDate}\n|Title: {Title}\n|Description: {Description}\n|Image: {ImagePath}\n";
+            return $"Post Id: {Id}\n|Date of creation: {CreationDate}\n|Title: {Title}\n|Description: {Description}\n|Image: {ImagePath}\n";
         }
     }
 }
