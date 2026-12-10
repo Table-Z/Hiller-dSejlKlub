@@ -47,7 +47,7 @@ namespace HSKTest.RepositoriesTest
 
         }
 
-        public void TestRemove()
+        public void TestDelete()
         {
             int expected = 0;
 

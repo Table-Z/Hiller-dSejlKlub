@@ -34,7 +34,7 @@ public class PostRepositoryTest
 
     }
     [TestMethod]
-    public void TestRemove()
+    public void TestDelete()
     {
         int expected = 0;
 
@@ -70,6 +70,20 @@ public class PostRepositoryTest
         Post actual = testRepository.Get(testPost);
 
         Assert.AreEqual(expected, actual);
+    }
+    [TestMethod]
+    public void GetAll()
+    {
+
+    }
+    [TestMethod]
+    public void GetByTitle()
+    {
+
+    }
+    [TestMethod]
+    public void GetByDescription()
+    {
 
     }
 }

@@ -63,9 +63,8 @@ public class BoatRepository : IBoatRepository
 
         foreach (Boat boat in tempList)
         {
-            if (boat is SailBoat)
+            if (boat is SailBoat sailBoat)
             {
-                SailBoat sailBoat = (SailBoat)boat;
                 if ((requireCOC == null || sailBoat.RequireCOC == requireCOC) &&
                     (ageRequirement == null || sailBoat.AgeRequirement == ageRequirement) &&
                     (sailBoatType == null || sailBoat.SailBoatType == sailBoatType))
@@ -74,9 +73,8 @@ public class BoatRepository : IBoatRepository
                 }
 
             }
-            if (boat is MotorBoat)
+            if (boat is MotorBoat motorBoat)
             {
-                MotorBoat motorBoat = (MotorBoat)boat;
                 if ((requireCOC == null || motorBoat.RequireCOC == requireCOC) &&
                     (ageRequirement == null || motorBoat.AgeRequirement == ageRequirement) &&
                     (sailBoatType == null || motorBoat.MotorBoatType == motorBoatType))
@@ -96,9 +94,8 @@ public class BoatRepository : IBoatRepository
 
         foreach (Boat boat in tempList)
         {
-            if (boat is SailBoat)
+            if (boat is SailBoat sailBoat)
             {
-                SailBoat sailBoat = (SailBoat)boat;
                 if ((requireCOC != null && sailBoat.RequireCOC != requireCOC) ||
                     (ageRequirement != null && sailBoat.AgeRequirement != ageRequirement) ||
                     (sailBoatType != null && sailBoat.SailBoatType != sailBoatType))
@@ -107,9 +104,8 @@ public class BoatRepository : IBoatRepository
                 }
 
             }
-            if (boat is MotorBoat)
+            if (boat is MotorBoat motorBoat)
             {
-                MotorBoat motorBoat = (MotorBoat)boat;
                 if ((requireCOC != null && motorBoat.RequireCOC != requireCOC) &&
                     (ageRequirement != null || motorBoat.AgeRequirement != ageRequirement) &&
                     (sailBoatType != null || motorBoat.MotorBoatType != motorBoatType))
