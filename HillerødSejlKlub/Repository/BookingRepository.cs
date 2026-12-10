@@ -47,27 +47,30 @@ public class BookingRepository : IBookingRepository
 
 
         //Gets all bookings
-        public List<Booking> GetAll()
+        public List<Booking>? GetAll()
         {
-            foreach (Booking booking in _bookingRepo)
+            List<Booking>? allBookings = null;
+            if (_bookingRepo != null)
             {
-                Console.WriteLine(booking);
+                allBookings = _bookingRepo;
             }
-            return null;
+            return allBookings;
         }
 
 
-        //Sees if booking is not back at booked return time
-        public void GetByOverDeadline()
+    //Sees if booking is not back at booked return time
+    public List<Booking> GetByOverDeadline()
         {
             TimeOnly currentTime = TimeOnly.FromDateTime(DateTime.Now);
+        List<Booking> tempList = new List<Booking>();
 
         foreach (Booking booking in _bookingRepo)
         {
             if (booking.ToTime < currentTime)
             {
-                Console.WriteLine(booking);
+                tempList.Add(booking);
             }
         }
+        return tempList;
     }   
 }

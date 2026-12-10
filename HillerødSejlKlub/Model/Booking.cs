@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.Design;
 using System.Text;
 using HSKlib.Exceptions;
 
@@ -83,7 +84,12 @@ namespace HSKlib.Model
 
         public bool COCRequiremenMet()
         {
-            return BookingMember.COC != BookedBoat.RequireCOC;
+            if (BookedBoat.RequireCOC)
+            {
+                return BookingMember.COC;
+            }
+            return true;
+
         }
 
         //Checks if the booking lives up to the requirements
