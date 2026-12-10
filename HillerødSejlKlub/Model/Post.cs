@@ -9,24 +9,13 @@ namespace HSKlib.Model
     {
         //instance fields
         private static int nextId = 1;
-        private DateOnly _creationDate;
         private string _title;
         private string _description;
         private string _imagePath;
 
         //Properties
         //Checks that the date is today
-        public DateOnly CreationDate 
-        { get { return _creationDate; } 
-            set
-            {
-                if (value != DateOnly.FromDateTime(DateTime.Now))
-                {
-                    throw new PostCreationException($"Creation date was {value} which is not today.");
-                }
-                _creationDate = value;
-            } 
-        }
+        public DateOnly CreationDate { get; }
         //Title must contain a value
         public string Title 
         { get { return _title; } 
