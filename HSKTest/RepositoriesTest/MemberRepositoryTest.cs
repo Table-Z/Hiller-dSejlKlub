@@ -1,8 +1,5 @@
 ﻿using HSKlib.Model;
 using HSKlib.Repository;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace HSKTest.RepositoriesTest;
 

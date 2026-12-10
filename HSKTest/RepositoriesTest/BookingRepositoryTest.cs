@@ -26,8 +26,8 @@ namespace HSKTest.RepositoriesTest
             testRepository = new BookingRepository();
             testMember = new Member("Louise", "Jensen", 30, "Holbækvej 234", "43235432", "louise.Jensen@example.com", true);
             testSail = new SailBoat("Laserjolle", "fiberglass", "Bubmblebee", "2020", "DEN1234", "FGHIH12345D200", 423, true, 8, SailBoatType.LaserJolle);
-            testBooking1 = new Booking(new DateOnly(2026, 12, 9), new TimeOnly(18, 30), new TimeOnly(10, 30), testMember, testSail);
-            testBooking2 = new Booking(new DateOnly(2026, 12, 9), new TimeOnly(18, 0), new TimeOnly(10, 30), testMember, testSail);
+            testBooking1 = new Booking(DateOnly.FromDateTime(DateTime.Now), new TimeOnly(18, 30), new TimeOnly(10, 30), testMember, testSail);
+            testBooking2 = new Booking(DateOnly.FromDateTime(DateTime.Now), new TimeOnly(18, 0), new TimeOnly(10, 30), testMember, testSail);
 
 
         }
@@ -82,6 +82,10 @@ namespace HSKTest.RepositoriesTest
 
             Assert.AreEqual(expected, actual);
         }
+        [TestMethod]
+        public void GetByOverDeadline()
+        {
 
+        }
     }
 }
