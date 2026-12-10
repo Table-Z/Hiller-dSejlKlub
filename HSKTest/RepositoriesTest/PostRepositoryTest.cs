@@ -17,8 +17,8 @@ public class PostRepositoryTest
     public void TestInitialize()
     {
         testRepository = new PostRepository();
-        testPost = new Post(new DateOnly(2026,12,9), "Title1","Description1", "img.png");
-        testEvent = new Event(DateTime.Now.AddDays(10),new DateOnly(2026, 12, 9), "Title2", "Description2", "img.png");
+        testPost = new Post(new DateOnly(2026, 12, 9), "Title1", "Description1", "img.png");
+        testEvent = new Event(DateTime.Now.AddDays(10), new DateOnly(2026, 12, 9), "Title2", "Description2", "img.png");
     }
     [TestMethod]
     public void TestAdd()
