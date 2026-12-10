@@ -30,20 +30,42 @@ namespace HSKlib.Model
         public string Title
         {
             get { return _title; }
-            set { _title = value; }
+            set
+            {
+                if (string.IsNullOrWhiteSpace(value))
+                {
+                    throw new EventCreationException($"Title could not be found. Please write a title.");
+                }
+                _title = value;
+            }
         }
 
         public string Description
         {
             get { return _description; }
-            set { _description = value; }
+            set
+            {
+                if (string.IsNullOrWhiteSpace(value) || value.Length > 1000)
+                {
+                    throw new EventCreationException($"Description could not be found or it was too long.");
+                }
+                _description = value;
+            }
+
         }
 
-        public DateOnly CreationDate { get; set; }
+        public DateOnly CreationDate { get; }
         public string ImagePath
         {
-            get { return  _imagePath; }
-            set { _imagePath = value; }
+            get { return _imagePath; }
+            set
+            {
+                if (!value.Contains(".jpg") && !value.Contains(".png"))
+                {
+                    throw new EventCreationException($"ImagePath was {value}, it should be a .png or a .jpg");
+                }
+                _imagePath = value;
+            }
         }
 
         public int Id { get; set;  }
@@ -80,7 +102,7 @@ namespace HSKlib.Model
             {
                 Console.WriteLine(member);
             }
-            return null;
+            return Participants;
         }
 
       
