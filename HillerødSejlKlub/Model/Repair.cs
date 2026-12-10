@@ -16,8 +16,7 @@ namespace HSKlib.Model
         //Instance fields
         private string _reparation;
         private DateOnly _registrationDate;
-        private static int nextId = 1;
-        public int Id;
+        public int Id { get; set; }
         //RegistrationDate must be today
         public DateOnly RegistrationDate 
         { get { return _registrationDate; } 
@@ -45,13 +44,13 @@ namespace HSKlib.Model
         public DateOnly? ReparationDate { get; set; }
         public RepairStatus Status { get; set; }
 
-        public Repair (string reparation)
+        public Repair (int id, string reparation)
         {
             RegistrationDate = DateOnly.FromDateTime(DateTime.Now);
             Reparation = reparation;
             Status = RepairStatus.NeedsRepair;
-            ReparationDate = null; 
-            Id = nextId++;
+            ReparationDate = null;
+            Id = id;
         }
 
         public override string ToString()

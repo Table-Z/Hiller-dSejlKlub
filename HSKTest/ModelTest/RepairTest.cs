@@ -10,7 +10,7 @@ public class RepairTest
     {
         DateOnly testDateOnly = DateOnly.FromDateTime(DateTime.Now);
         Boat testBoat = new SailBoat("model", "aluminium", "Jenny", "2020", "ABC1234", "ABABC12345A112", 15, true, 10, SailBoatType.EuropaJolle);
-        Repair testRepair = new Repair("New coat of paint");
+        Repair testRepair = new Repair(1, "New coat of paint");
 
         Assert.ThrowsExactly<RepairException>(() => testRepair.RegistrationDate = DateOnly.FromDateTime(DateTime.Now.AddDays(5)));
         Assert.ThrowsExactly<RepairException>(() => testRepair.Reparation = default);
@@ -26,13 +26,15 @@ public class RepairTest
 
         var expected = RepairStatus.RepairOnGoing;
         var testRepairLog = testBoat.GetRepairLog();
+        int repairId = testRepairLog[0].Id;
 
         Assert.IsNotNull(testRepairLog, "GetRepairLog returned null.");
 
+        
         Repair targetRepair = null;
         foreach (Repair testRepair in testRepairLog)
         {
-            if (testRepair.Id == 1)
+            if (testRepair.Id == repairId )
             {
                 targetRepair = testRepair;
                 break;
