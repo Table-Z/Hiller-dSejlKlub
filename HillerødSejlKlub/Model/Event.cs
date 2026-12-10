@@ -49,7 +49,7 @@ namespace HSKlib.Model
         public int Id { get; set;  }
 
         //List of participants.
-        private List<Member> _participants = new List<Member>();
+        public List<Member> Participants = new List<Member>();
 
         public Event (DateTime eventDate, string title, string description, string imagePath)
         {
@@ -70,13 +70,13 @@ namespace HSKlib.Model
         //Signs up members for event.
         public void SignUp(Member member)
         {
-            _participants.Add(member);
+            Participants.Add(member);
         }
 
         //Gets all participants in event
         public List<Member> GetAllParticipants()
         {
-            foreach (Member member in _participants)
+            foreach (Member member in Participants)
             {
                 Console.WriteLine(member);
             }

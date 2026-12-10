@@ -200,7 +200,7 @@ public abstract class Boat
         {
             Console.WriteLine(repair);
         }
-        return null;
+        return _repairLog;
     }
     public string ChangeRepairStatus(int id)
     {
