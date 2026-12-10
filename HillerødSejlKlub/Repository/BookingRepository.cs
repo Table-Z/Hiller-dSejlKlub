@@ -11,12 +11,11 @@ namespace HSKlib.Repository
         List<Booking> _bookingRepo = new List<Booking>();
 
 
-        //Don't know if I did it right
-
         public void Add(Booking booking)
         {
             _bookingRepo.Add(booking);
         }
+
 
         public void Delete(int id)
         {
@@ -25,6 +24,8 @@ namespace HSKlib.Repository
                 _bookingRepo.Remove(booking);
             }
         }
+
+
         public void Update(int id, Booking booking)
         {
             Booking bookingToUpdate = Get(id);
@@ -33,6 +34,8 @@ namespace HSKlib.Repository
                 _bookingRepo.Add(booking);
             }
         }
+
+        //Gets a booking by Id
         public Booking? Get(int id)
         {
             foreach (Booking booking in _bookingRepo)
@@ -42,6 +45,8 @@ namespace HSKlib.Repository
             return null;
         }
 
+
+        //Gets all bookings
         public List<Booking> GetAll()
         {
             foreach (Booking booking in _bookingRepo)
@@ -51,6 +56,8 @@ namespace HSKlib.Repository
             return null;
         }
 
+
+        //Sees if booking is not back at booked return time
         public void GetByOverDeadline()
         {
             TimeOnly currentTime = TimeOnly.FromDateTime(DateTime.Now);
