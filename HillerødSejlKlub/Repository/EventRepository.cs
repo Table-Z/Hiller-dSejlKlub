@@ -81,6 +81,8 @@ public class EventRepository : IEventRepository
         }
         return null;
     }
+
+    //Gets a event based on whether it is planned between two specified dates
     public List<Event> GetByBetweenDates(DateOnly fromDate, DateOnly toDate)
     {
         List<Event> tempList = new List<Event>();
