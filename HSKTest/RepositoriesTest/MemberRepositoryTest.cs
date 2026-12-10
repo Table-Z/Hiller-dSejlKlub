@@ -126,7 +126,7 @@ public class MemberRepositoryTest
         testRepository.Add(testMember5);
         testRepository.Add(testMember6);
 
-        List<Member> tempList = testRepository.Search("Andreas", null, null, null, null, null, true);
+        List<Member> tempList = testRepository.Filter("Andreas", null, null, null, null, null, true);
         int actual = tempList.Count;
 
         Assert.AreEqual(expected, actual);

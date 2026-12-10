@@ -83,12 +83,13 @@ public class PostRepository : IPostRepository
     }
 
     //Gets all posts
-    public List<Post> GetAll()
+    public List<Post>? GetAll()
     {
-        foreach (Post post in _posts)
+        List<Post>? allPost = null;
+        if (_posts != null)
         {
-            Console.WriteLine(post);
+            allPost = _posts;
         }
-        return null;
+        return allPost;
     }
 }
