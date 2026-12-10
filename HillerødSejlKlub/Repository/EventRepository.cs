@@ -83,12 +83,12 @@ public class EventRepository : IEventRepository
     }
 
     //Gets a event based on whether it is planned between two specified dates
-    public List<Event> GetByBetweenDates(DateOnly fromDate, DateOnly toDate)
+    public List<Event> GetByBetweenDates(DateTime fromDate, DateTime toDate)
     {
         List<Event> tempList = new List<Event>();
         foreach (Event entry in _events)
         {
-            if (DateOnly.FromDateTime(entry.EventDate) >= fromDate && DateOnly.FromDateTime(entry.EventDate) <= toDate)
+            if (entry.EventDate >= fromDate && entry.EventDate <= toDate)
             {
                 tempList.Add(entry);
             }
