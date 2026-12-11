@@ -2,6 +2,7 @@
 using HSKlib.Model;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.Design;
 using System.Text;
 
 namespace HSKlib.Repository;
@@ -91,5 +92,39 @@ public class PostRepository : IPostRepository
             allPost = _posts;
         }
         return allPost;
+    }
+
+    public List<Post> Search(string searchWord)
+    {
+        List<Post> results = new List<Post>();
+
+        string lowerSearch = searchWord.ToLower();
+
+        foreach (Post post in _posts)
+        {
+            if (post.Description.ToLower().Contains(lowerSearch))
+            { 
+                results.Add(post);
+                Console.WriteLine($"{post.Title}\n{post.Description}");
+            }
+        }
+        return results;
+    }
+
+    public List<Post> Filter(string filterWord)
+    {
+        List<Post> results = new List<Post>();
+
+        string lowerFilter = filterWord.ToLower();
+
+        foreach (Post post in _posts)
+        {
+            if (!post.Description.ToLower().Contains(lowerFilter))
+            {
+                results.Add(post);
+                Console.WriteLine($"{post.Title}\n{post.Description}");
+            }
+        }
+        return results;
     }
 }
