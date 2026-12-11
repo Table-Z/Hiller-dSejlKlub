@@ -53,7 +53,7 @@ namespace HSKlib.Model
             { 
                 if (value <= FromTime)
                 {
-                    throw new BookingRegistrationException($"{value} can not end before start time");
+                    throw new BookingRegistrationException($"{value} can not be before start time");
                 }
                 _toTime = value;
             } 

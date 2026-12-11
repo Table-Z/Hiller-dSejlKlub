@@ -82,6 +82,21 @@ namespace HSKTest.RepositoriesTest
 
             Assert.AreEqual(expected, actual);
         }
+
+        public void TestGetall()
+        {
+            int expected = 2;
+
+            testRepository.Add(testBooking1);
+            testRepository.Add(testBooking2);
+
+            int actual = testRepository.GetAll().Count;
+
+            Assert.AreEqual(expected, actual);
+
+        }
+
+
         [TestMethod]
         public void TestGetByOverDeadline()
         {
