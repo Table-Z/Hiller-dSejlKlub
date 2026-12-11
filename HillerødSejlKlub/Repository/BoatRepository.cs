@@ -76,8 +76,7 @@ public class BoatRepository : IBoatRepository
         return tempList;
     }
 
-    public List<Boat>? Search(bool? requireCOC = null, int? ageRequirement = null, SailBoatType? sailBoatType = null, 
-                              MotorBoatType? motorBoatType = null)
+    public List<Boat>? Search(SailBoatType sailBoatType)
     {
         List<Boat>? tempList = IsAvailable(true);
         List<Boat>? searchList = new List<Boat>();
@@ -86,29 +85,32 @@ public class BoatRepository : IBoatRepository
         {
             if (boat is SailBoat sailBoat)
             {
-                if ((requireCOC == null || sailBoat.RequireCOC == requireCOC) &&
-                    (ageRequirement == null || sailBoat.AgeRequirement == ageRequirement) &&
-                    (sailBoatType == null || sailBoat.SailBoatType == sailBoatType))
+                if (sailBoat.SailBoatType == sailBoatType)
                 {
                     searchList.Add(sailBoat);
                 }
-
-            }
-            if (boat is MotorBoat motorBoat)
-            {
-                if ((requireCOC == null || motorBoat.RequireCOC == requireCOC) &&
-                    (ageRequirement == null || motorBoat.AgeRequirement == ageRequirement) &&
-                    (sailBoatType == null || motorBoat.MotorBoatType == motorBoatType))
-                {
-                    searchList.Add(motorBoat);
-                }
-
             }
         }
         return searchList;
     }
-    public List<Boat>? Filter(bool? requireCOC = null, int? ageRequirement = null, SailBoatType? sailBoatType = null,
-                            MotorBoatType? motorBoatType = null)
+    public List<Boat>? Search(MotorBoatType motorBoatType)
+    {
+        List<Boat>? tempList = IsAvailable(true);
+        List<Boat>? searchList = new List<Boat>();
+
+        foreach (Boat boat in tempList)
+        {
+            if (boat is MotorBoat motorBoat)
+            {
+                if (motorBoat.MotorBoatType == motorBoatType)
+                {
+                    searchList.Add(motorBoat);
+                }
+            }
+        }
+        return searchList;
+    }
+    public List<Boat>? Filter(SailBoatType sailBoatType)
     {
         List<Boat>? tempList = IsAvailable(true);
         List<Boat>? searchList = new List<Boat>();
@@ -117,23 +119,35 @@ public class BoatRepository : IBoatRepository
         {
             if (boat is SailBoat sailBoat)
             {
-                if ((requireCOC != null && sailBoat.RequireCOC != requireCOC) ||
-                    (ageRequirement != null && sailBoat.AgeRequirement != ageRequirement) ||
-                    (sailBoatType != null && sailBoat.SailBoatType != sailBoatType))
+                if (sailBoat.SailBoatType != sailBoatType)
                 {
                     searchList.Add(sailBoat);
                 }
-
             }
             if (boat is MotorBoat motorBoat)
             {
-                if ((requireCOC != null && motorBoat.RequireCOC != requireCOC) &&
-                    (ageRequirement != null || motorBoat.AgeRequirement != ageRequirement) &&
-                    (sailBoatType != null || motorBoat.MotorBoatType != motorBoatType))
+                searchList.Add(motorBoat);
+            }
+        }
+        return searchList;
+    }
+    public List<Boat>? Filter(MotorBoatType motorBoatType)
+    {
+        List<Boat>? tempList = IsAvailable(true);
+        List<Boat>? searchList = new List<Boat>();
+
+        foreach (Boat boat in tempList)
+        {
+            if (boat is MotorBoat motorBoat)
+            {
+                if (motorBoat.MotorBoatType != motorBoatType)
                 {
                     searchList.Add(motorBoat);
                 }
-
+            }
+            if (boat is SailBoat sailBoat)
+            {
+                searchList.Add(sailBoat);
             }
         }
         return searchList;
