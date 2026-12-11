@@ -15,7 +15,10 @@ public class MemberRepository : IMemberRepository
 
     public void Delete(int id) 
     {
-        _memberRepo.Remove(id);
+        if (_memberRepo.ContainsKey(id))
+        {
+            _memberRepo.Remove(id);
+        }
     }
 
     public Member Update(int id, Member member)
