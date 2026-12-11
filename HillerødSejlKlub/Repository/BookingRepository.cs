@@ -74,16 +74,7 @@ public class BookingRepository : IBookingRepository
         return tempList;
     }
 
-    //Searches booking by Id
-    //public List<Booking> SearchById(int id)
-    //{
-    //    List<Booking> _bookingRepo = new List<Booking>();
-    //    foreach (Booking booking in _bookingRepo)
-    //    {
-    //        if (booking.Id <= id) _bookingRepo.Add(booking);
-    //    }
-    //    return _bookingRepo;
-    //}
+    
     public List<Booking>? Search(int id)
     {
         List<Booking>? tempList = _bookingRepo.ToList();
