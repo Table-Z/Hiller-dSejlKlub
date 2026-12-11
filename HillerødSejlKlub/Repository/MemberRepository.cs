@@ -55,26 +55,18 @@ public class MemberRepository : IMemberRepository
     //If a parameter is null, then accept the member.
     //A property must match the given criteria. Must meet all criteria.
     //All parameters are optional.
-    public List<Member>? Search(string? firstName = null, string? lastName = null, int? age = null, string? address = null, 
-                                string? phoneNo = null, string? mail = null, bool? coc = null)
+    public List<Member>? Search(string firstName)
     {
         List<Member>? tempList = _memberRepo.Values.ToList();
         List<Member>? searchList = new List<Member>();
 
         foreach (Member member in tempList)
         {
-            if ((firstName == null || member.FirstName == firstName) && 
-                (lastName == null || member.LastName == lastName) &&
-                (age == null || member.Age == age) &&
-                (address == null || member.Address == address) &&
-                (phoneNo == null || member.PhoneNo == phoneNo) &&
-                (mail == null || member.Mail == mail) &&
-                (coc == null || member.COC == coc))
+            if (member.FirstName == firstName)
             {
                 searchList.Add(member);
             }
         }
-
         return searchList;
     }
 
@@ -82,27 +74,19 @@ public class MemberRepository : IMemberRepository
     //Filter
     //A parameter must be provided and a property must not match the given criteria, then accept the member. Must meet all criteria.
     //All parameters are optional.
-    public List<Member>? Filter(string? firstName = null, string? lastName = null, int? age = null, string? address = null,
-                                string? phoneNo = null, string? mail = null, bool? coc = null)
+    public List<Member>? Filter(string firstName)
     {
         List<Member>? tempList = _memberRepo.Values.ToList();
-        List<Member>? filterList = new List<Member>();
+        List<Member>? searchList = new List<Member>();
 
         foreach (Member member in tempList)
         {
-            if ((firstName != null && member.FirstName != firstName) ||
-                (lastName != null && member.LastName != lastName) ||
-                (age != null && member.Age != age) ||
-                (address != null && member.Address != address) ||
-                (phoneNo != null && member.PhoneNo != phoneNo) ||
-                (mail != null && member.Mail != mail) ||
-                (coc != null && member.COC != coc))
+            if (member.FirstName != firstName)
             {
-                filterList.Add(member);
+                searchList.Add(member);
             }
         }
-
-        return filterList ;
+        return searchList;
     }
 
 }
