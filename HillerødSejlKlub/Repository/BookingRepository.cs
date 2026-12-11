@@ -72,28 +72,49 @@ public class BookingRepository : IBookingRepository
             }
         }
         return tempList;
-    }   
+    }
 
     //Searches booking by Id
-    public List<Booking> SearchById(int id)
+    //public List<Booking> SearchById(int id)
+    //{
+    //    List<Booking> _bookingRepo = new List<Booking>();
+    //    foreach (Booking booking in _bookingRepo)
+    //    {
+    //        if (booking.Id <= id) _bookingRepo.Add(booking);
+    //    }
+    //    return _bookingRepo;
+    //}
+    public List<Booking>? Search(int id)
     {
-        List<Booking> _bookingRepo = new List<Booking>();
-        foreach (Booking booking in _bookingRepo)
+        List<Booking>? tempList = _bookingRepo.ToList();
+        List<Booking>? results = new List<Booking>();
+
+        foreach (Booking booking in tempList)
         {
-            if (booking.Id <= id) _bookingRepo.Add(booking);
+            if (booking.Id == id)
+            {
+                results.Add(booking);
+            }
         }
-        return _bookingRepo;
+        return results;
     }
 
 
     //Filters everyone out with given Id
     public List<Booking> Filter(DateOnly date)
     {
-        List<Booking> _bookingRepo = new List<Booking>();
-        foreach (Booking booking in _bookingRepo)
+        List<Booking>? tempList = _bookingRepo.ToList();
+        List<Booking>? results = new List<Booking>();
+
+        foreach (Booking booking in tempList)
         {
-            if (booking.Date == date) _bookingRepo.Add(booking);
+            if (booking.Date != date)
+            {
+                results.Add(booking);
+            }
         }
-        return _bookingRepo;
+        return results;
     }
+
+
 }
