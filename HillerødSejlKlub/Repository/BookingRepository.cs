@@ -74,7 +74,7 @@ public class BookingRepository : IBookingRepository
         return tempList;
     }
 
-    
+    //Searhces with id number
     public List<Booking>? Search(int id)
     {
         List<Booking>? tempList = _bookingRepo.ToList();
@@ -91,7 +91,7 @@ public class BookingRepository : IBookingRepository
     }
 
 
-    //Filters everyone out with given Id
+    //Filters everyone out with given date
     public List<Booking> Filter(DateOnly date)
     {
         List<Booking>? tempList = _bookingRepo.ToList();
