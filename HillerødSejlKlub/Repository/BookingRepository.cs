@@ -82,7 +82,7 @@ public class BookingRepository : IBookingRepository
 
         foreach (Booking booking in tempList)
         {
-            if (booking.Id == id)
+            if (booking.Id != id)
             {
                 results.Add(booking);
             }
