@@ -1,13 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿namespace HSKlib.Exceptions;
 
-namespace HSKlib.Exceptions
+public class MemberRegistrationException : Exception
 {
-    public class MemberRegistrationException : Exception
-    {
-        public MemberRegistrationException() : base() { }
+    public MemberRegistrationException() : base() { }
 
-        public MemberRegistrationException(string message) : base(message) { }
-    }
+    public MemberRegistrationException(string message) : base(message) { }
 }

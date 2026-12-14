@@ -6,6 +6,6 @@ public interface IEventRepository
 {
     void Add(Event entry);
     Event? Get(int id);
-    Event Update(int id, Event entry);
+    Event? Update(int id, Event entry);
     void Delete(int id);
 }

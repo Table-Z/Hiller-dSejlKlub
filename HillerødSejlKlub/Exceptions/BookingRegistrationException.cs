@@ -1,13 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿namespace HSKlib.Exceptions;
 
-namespace HSKlib.Exceptions
+public class BookingRegistrationException : Exception
 {
-    public class BookingRegistrationException : Exception
-    {
-        public BookingRegistrationException() : base() { }
+    public BookingRegistrationException() : base() { }
 
-        public BookingRegistrationException(string message) : base(message) { }
-    }
+    public BookingRegistrationException(string message) : base(message) { }
 }

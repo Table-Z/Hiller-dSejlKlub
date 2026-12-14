@@ -1,14 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿namespace HSKlib.Exceptions;
 
-namespace HSKlib.Exceptions
+public class PostCreationException : Exception
 {
-    public class PostCreationException : Exception
-    {
-        public PostCreationException() { }
+    public PostCreationException() { }
 
-        public PostCreationException(string message) : base (message)
-        { }
-    }
+    public PostCreationException(string message) : base (message)
+    { }
 }
