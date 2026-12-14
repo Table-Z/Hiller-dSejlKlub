@@ -57,6 +57,6 @@ public class Repair
 
     public override string ToString()
     {
-        return $"Repair ID: {Id}\n|Registration date: {RegistrationDate}\n|Reparation: {Reparation}\n|Reparation date: {ReparationDate}\n|Repair status: {Status}\n";
+        return $"Repair ID: {Id}\t|Registration date: {RegistrationDate}\t|Reparation: {Reparation}\t|Reparation date: {ReparationDate}\t|Repair status: {Status}\t";
     }
 }

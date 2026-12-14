@@ -22,7 +22,7 @@ public class MotorBoat : Boat
     }
     public override string ToString()
     {
-        return $"{Id} {Name}\n{Model}\n{HullMaterial}\n{BuildYear}\n{SailNo}\n{WIN}, " +
-               $"{Size}\n{RequireCOC}\n{AgeRequirement}\n{MotorBoatType}\n{MotorInformation}";
+        return $"{Id} {Name}\t{Model}\t{HullMaterial}\t{BuildYear}\t{SailNo}\t{WIN}, " +
+               $"{Size}\t{RequireCOC}\t{AgeRequirement}\t{MotorBoatType}\t{MotorInformation}";
     }
 }

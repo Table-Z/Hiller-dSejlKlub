@@ -101,6 +101,6 @@ public class Booking
     //ToString method
     public override string ToString()
     {
-        return $"Bookings: {Id}\n{Date}\n{ToTime}\n{FromTime}\n{BookingMember}\n{BookedBoat}";
+        return $"Bookings: {Id}\t{Date}\t{ToTime}\t{FromTime}\t{BookingMember}\t{BookedBoat}";
     }
 }

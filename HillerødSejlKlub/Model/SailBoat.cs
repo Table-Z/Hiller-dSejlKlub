@@ -26,7 +26,7 @@ public class SailBoat : Boat
 
     public override string ToString()
     {
-        return $"{Id} {Name}\n{Model}\n{HullMaterial}\n{BuildYear}\n{SailBoatType}\n{SailNo}\n{WIN}\n" +
-               $"{Size}\n{RequireCOC}\n{AgeRequirement}\n{SailBoatType}";
+        return $"{Id} {Name}\t{Model}\t{HullMaterial}\t{BuildYear}\t{SailBoatType}\t{SailNo}\t{WIN}\t" +
+               $"{Size}\t{RequireCOC}\t{AgeRequirement}\t{SailBoatType}";
     }
 }

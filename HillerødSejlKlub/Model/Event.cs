@@ -88,7 +88,7 @@ public class Event
     //ToString Method
     public override string ToString()
     {
-        return $"Event Id: {Id}\n|Date of event: {EventDate}\n|Date of Creation: {CreationDate}\n|Title: {Title}\n|Description: {Description}\n|Image: {ImagePath}\n";
+        return $"Event Id: {Id}\t|Date of event: {EventDate}\t|Date of Creation: {CreationDate}\t|Title: {Title}\t|Description: {Description}\t|Image: {ImagePath}\n";
     }
 
     //Signs up members for event.
