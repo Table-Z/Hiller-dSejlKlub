@@ -1,7 +1,4 @@
 ﻿using HSKlib.Exceptions;
-using System.ComponentModel.DataAnnotations;
-using System.Diagnostics;
-using System.Net.NetworkInformation;
 
 namespace HSKlib.Model;
 
@@ -9,7 +6,7 @@ public abstract class Boat
 {
     private static int nextId = 1;
 
-    private readonly bool _isAvailable;
+    //Instance Fields
     private string _sailNo;
     private string _buildYear;
     private string _win;
@@ -20,6 +17,7 @@ public abstract class Boat
     private string _name;
     private List<Repair> _repairLog = new List<Repair>();
 
+    //Properties
     public int Id { get; }
     public bool RequireCOC { get; set; }
 
@@ -171,6 +169,7 @@ public abstract class Boat
             return true;
         }
     }
+    //Constructor
     public Boat(string model, string hullMaterial, string name, string buildYear,
                 string sailNumber, string winNo, int size, bool requireCOC, int ageRequirement)
     {
@@ -228,7 +227,7 @@ public abstract class Boat
                 else repair.Status = RepairStatus.RepairCompleted;
                 return $"Status has been changed to: {repair.Status}";
         }
-        return null;
+        return $"Status change did not succueed.";
         
     }
 

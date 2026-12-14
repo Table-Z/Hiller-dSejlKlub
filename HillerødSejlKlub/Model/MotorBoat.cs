@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace HSKlib.Model;
+﻿namespace HSKlib.Model;
 
 public enum MotorBoatType
 {
@@ -26,7 +22,7 @@ public class MotorBoat : Boat
     }
     public override string ToString()
     {
-        return $"{Id} {Name}, {Model}, {HullMaterial}, {BuildYear}, {SailNo}, {WIN}, " +
-               $"{Size}, {RequireCOC}, {AgeRequirement}, {MotorBoatType}, {MotorInformation}";
+        return $"{Id} {Name}\n{Model}\n{HullMaterial}\n{BuildYear}\n{SailNo}\n{WIN}, " +
+               $"{Size}\n{RequireCOC}\n{AgeRequirement}\n{MotorBoatType}\n{MotorInformation}";
     }
 }

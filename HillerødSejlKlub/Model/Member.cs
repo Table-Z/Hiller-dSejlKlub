@@ -1,149 +1,123 @@
 ﻿using HSKlib.Exceptions;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
-namespace HSKlib.Model
+namespace HSKlib.Model;
+
+public class Member
 {
-    public class Member
+    //Instance fields
+    private static int nextId = 1;
+    private string _firstName;
+    private string _lastName;
+    private int _age;
+    private string _address;
+    private string _phoneNo;
+    private string _mail;
+
+
+    //Properties
+    public int Id { get; }
+    public bool COC { get; set; }
+   
+    // FirstName must have a value
+    public string FirstName
     {
-        //Instance fields
-        private static int nextId = 1;
-        private string _firstName;
-        private string _lastName;
-        private int _age;
-        private string _address;
-        private string _phoneNo;
-        private string _mail;
-
-
-        //Properties
-        public int Id { get; }
-        public bool COC { get; set; }
-       
-        // FirstName must have a value
-        public string FirstName
+        get { return _firstName; }
+        set
         {
-            get { return _firstName; }
-            set
+            if (string.IsNullOrWhiteSpace(value))
             {
-                if (string.IsNullOrWhiteSpace(value))
-                {
-
-                     throw new MemberRegistrationException("A member must have a firstname");
-                }
-                _firstName = value;
-
+                 throw new MemberRegistrationException("A member must have a firstname");
             }
+            _firstName = value;
         }
+    }
 
-        //LastName must have a value
-        public string LastName
+    //LastName must have a value
+    public string LastName
+    {
+        get { return _lastName; }
+        set
         {
-            get { return _lastName; }
-            set
+            if (string.IsNullOrWhiteSpace(value))
             {
-                if (string.IsNullOrWhiteSpace(value))
-                {
-
-                   throw new MemberRegistrationException("A member must have a lastname");
-                }
-                 _lastName = value;
-
+               throw new MemberRegistrationException("A member must have a lastname");
             }
+             _lastName = value;
         }
+    }
 
-        //Age must be over 5
-        public int Age
+    //Age must be over 5
+    public int Age
+    {
+        get { return _age; }
+        set
         {
-            get { return _age; }
-            set
+            if (int.IsNegative(value))
             {
-                if (int.IsNegative(value))
-                {
-
-                    throw new MemberRegistrationException("A member can not be under 5");
-                }
-                _age = value;
-            }   
-  
-        }
-
-        //Address must have a value
-        public string Address 
-        { 
-            get { return _address; }
-            set
-            {
-                if (string.IsNullOrWhiteSpace(value))
-                {
-                    throw new MemberRegistrationException("A member must have an address");
-                }
-                 _address = value;
+                throw new MemberRegistrationException("A member can not be under 5");
             }
+            _age = value;
+        }   
+    }
 
-    
-          
-        }
-
-        //PhoneNo must contain between 8-11 characters 
-        public string PhoneNo
+    //Address must have a value
+    public string Address 
+    { 
+        get { return _address; }
+        set
         {
-            get { return _phoneNo; }
-            set
+            if (string.IsNullOrWhiteSpace(value))
             {
-                if (value == null)
-                    throw new MemberRegistrationException("Phonenumber is null");
-                if (value.Length < 8 || value.Length > 11)
-                    throw new MemberRegistrationException("Phonenumber must be between 8 and 11 characters");
-                _phoneNo = value;
+                throw new MemberRegistrationException("A member must have an address");
             }
+             _address = value;
         }
+    }
 
-        //Mail must have a value
-        public string Mail
+    //PhoneNo must contain between 8-11 characters 
+    public string PhoneNo
+    {
+        get { return _phoneNo; }
+        set
         {
-            get { return _mail; }
-            set
+            if (value == null)
+                throw new MemberRegistrationException("Phonenumber is null");
+            if (value.Length < 8 || value.Length > 11)
+                throw new MemberRegistrationException("Phonenumber must be between 8 and 11 characters");
+            _phoneNo = value;
+        }
+    }
+
+    //Mail must have a value
+    public string Mail
+    {
+        get { return _mail; }
+        set
+        {
+            if (string.IsNullOrWhiteSpace(value))
             {
-               if (string.IsNullOrWhiteSpace(value))
-               {
                 throw new MemberRegistrationException("A member must have a mail");
-               }
-               _mail = value;
             }
-
+            _mail = value;
         }
+    }
 
-        
+    //Constructor
+    public Member (string firstName, string lastName, int age, string address, string phoneNo, string mail, bool coc)
+    {
+        Id = nextId++;
+        FirstName = firstName;
+        LastName = lastName;
+        Age = age;
+        Address = address;
+        PhoneNo = phoneNo;
+        Mail = mail;
+        COC = coc;
+    }
 
-
-        //Constructor
-
-        public Member (string firstName, string lastName, int age, string address, string phoneNo, string mail, bool coc)
-        {
-            Id = nextId++;
-            FirstName = firstName;
-            LastName = lastName;
-            Age = age;
-            Address = address;
-            PhoneNo = phoneNo;
-            Mail = mail;
-            COC = coc;
-        }
-
-        //ToString Method
-
-        public override string ToString()
-        {
-            return $"Member: {Id}, {FirstName}, {LastName}, {Age}, {Address}, {PhoneNo}, {Mail}, {COC}";
-        }
-
-
-
-        
-
-
-
+    //ToString Method
+    public override string ToString()
+    {
+        return $"Member: {Id}\n{FirstName}\n{LastName}\n{Age}\n{Address}\n{PhoneNo}\n{Mail}\n{COC}";
     }
 }

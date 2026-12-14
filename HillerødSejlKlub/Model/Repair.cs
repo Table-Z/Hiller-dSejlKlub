@@ -1,61 +1,62 @@
 ﻿using HSKlib.Exceptions;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
-namespace HSKlib.Model
+namespace HSKlib.Model;
+
+public enum RepairStatus
 {
-    public enum RepairStatus
-    {
-        NeedsRepair,
-        RepairOnGoing,
-        RepairCompleted,
-    }
-    public class Repair
-    {
-        //Instance fields
-        private string _reparation;
-        private DateOnly _registrationDate;
-        public int Id { get; set; }
-        //RegistrationDate must be today
-        public DateOnly RegistrationDate 
-        { get { return _registrationDate; } 
-            set
+    NeedsRepair,
+    RepairOnGoing,
+    RepairCompleted,
+}
+public class Repair
+{
+    //Instance fields
+    private string _reparation;
+    private DateOnly _registrationDate;
+
+    //Properties
+    public int Id { get; set; }
+
+    //RegistrationDate must be today
+    public DateOnly RegistrationDate 
+    { 
+        get { return _registrationDate; } 
+        set
+        {
+            if (value != DateOnly.FromDateTime(DateTime.Now))
             {
-                if (value != DateOnly.FromDateTime(DateTime.Now))
-                {
-                    throw new RepairException($"The registration date was: {value}, it should be today.");
-                }
-                _registrationDate = value;
+                throw new RepairException($"The registration date was: {value}, it should be today.");
             }
+            _registrationDate = value;
         }
-        //Reperation must have a value 
-        public string Reparation 
-        { get { return _reparation; }
-            set
+    }
+    //Reperation must have a value 
+    public string Reparation 
+    { 
+        get { return _reparation; }
+        set
+        {
+            if (string.IsNullOrWhiteSpace(value))
             {
-                if (string.IsNullOrWhiteSpace(value))
-                {
-                    throw new RepairException($"Description of reparation was not found");
-                }
-                _reparation = value;
-            } 
-        }
-        public DateOnly? ReparationDate { get; set; }
-        public RepairStatus Status { get; set; }
+                throw new RepairException($"Description of reparation was not found");
+            }
+            _reparation = value;
+        } 
+    }
+    public DateOnly? ReparationDate { get; set; }
+    public RepairStatus Status { get; set; }
 
-        public Repair (int id, string reparation)
-        {
-            RegistrationDate = DateOnly.FromDateTime(DateTime.Now);
-            Reparation = reparation;
-            Status = RepairStatus.NeedsRepair;
-            ReparationDate = null;
-            Id = id;
-        }
+    public Repair (int id, string reparation)
+    {
+        RegistrationDate = DateOnly.FromDateTime(DateTime.Now);
+        Reparation = reparation;
+        Status = RepairStatus.NeedsRepair;
+        ReparationDate = null;
+        Id = id;
+    }
 
-        public override string ToString()
-        {
-            return $"Repair ID: {Id}\n|Registration date: {RegistrationDate}\n|Reparation: {Reparation}\n|Reparation date: {ReparationDate}\n|Repair status: {Status}\n";
-        }
+    public override string ToString()
+    {
+        return $"Repair ID: {Id}\n|Registration date: {RegistrationDate}\n|Reparation: {Reparation}\n|Reparation date: {ReparationDate}\n|Repair status: {Status}\n";
     }
 }

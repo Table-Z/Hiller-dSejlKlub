@@ -5,9 +5,8 @@ namespace HSKlib.Repository;
 
 public class BoatRepository : IBoatRepository
 {
+    //Instance Fields
     private Dictionary<int, Boat> _boatRepo = new Dictionary<int, Boat>();
-
-    public BoatRepository() { }
 
     public void Add(Boat boat)
     {
@@ -20,14 +19,18 @@ public class BoatRepository : IBoatRepository
             _boatRepo.Remove(id);
         }
     }
-    public void Update(int id, Boat boat)
+    public Boat? Update(int id, Boat boat)
     {
+        Boat? tempBoat = null;
         if (_boatRepo.ContainsKey(id))
         {
             _boatRepo.Remove(id);
             _boatRepo.Add(boat.Id, boat);
+            return tempBoat;
         }
+        return tempBoat;
     }
+
     public Boat? Get(int id)
     {
         Boat? boat = null;
@@ -39,12 +42,11 @@ public class BoatRepository : IBoatRepository
     }
     public List<Boat>? GetAll()
     {
-        List<Boat>? allBoats = null;
         if (_boatRepo != null)
         {
-            allBoats = _boatRepo.Values.ToList();
+            return _boatRepo.Values.ToList();
         }
-        return allBoats;
+        return null;
     }
 
     //Returns a list of either all available or all unavailable boats.
@@ -76,6 +78,8 @@ public class BoatRepository : IBoatRepository
         return tempList;
     }
 
+
+    //Search all entries based on sail boat type
     public List<Boat>? Search(SailBoatType sailBoatType)
     {
         List<Boat>? tempList = IsAvailable(true);
@@ -93,6 +97,8 @@ public class BoatRepository : IBoatRepository
         }
         return searchList;
     }
+
+    //Search all entries based on motor boat type
     public List<Boat>? Search(MotorBoatType motorBoatType)
     {
         List<Boat>? tempList = IsAvailable(true);
@@ -110,6 +116,8 @@ public class BoatRepository : IBoatRepository
         }
         return searchList;
     }
+
+    //Filters all entries based on sail boat type
     public List<Boat>? Filter(SailBoatType sailBoatType)
     {
         List<Boat>? tempList = IsAvailable(true);
@@ -131,6 +139,8 @@ public class BoatRepository : IBoatRepository
         }
         return searchList;
     }
+
+    //Filters all entries based on motor boat type
     public List<Boat>? Filter(MotorBoatType motorBoatType)
     {
         List<Boat>? tempList = IsAvailable(true);

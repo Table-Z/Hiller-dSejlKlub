@@ -29,6 +29,7 @@ namespace HSKTest.RepositoriesTest
             testSail3 = new SailBoat("S3", "Aluminium", "Fie", "1998", "ABC1234", "ABABC12345A112", 100, false, 18, SailBoatType.OptimistJolle);
 
         }
+
         [TestMethod]
         public void TestAdd()
         {
