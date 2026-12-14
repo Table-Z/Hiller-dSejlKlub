@@ -28,14 +28,14 @@ public class BookingRepository : IBookingRepository
     }
 
         //Gets a booking by Id
-    public Booking? Get(int id)
-    {
-        foreach (Booking booking in _bookingRepo)
+        public Booking Get(int id)
         {
-            if (booking.Id == id) return booking;
+            foreach (var booking in _bookingRepo)
+            {
+                if (booking.Id == id) return booking;
+            }
+            return null;
         }
-        return null;
-    }
 
 
         //Gets all bookings
@@ -64,5 +64,40 @@ public class BookingRepository : IBookingRepository
             }
         }
         return tempList;
-    }   
+    }
+
+    //Searhces with id number
+    public List<Booking>? Search(int id)
+    {
+        List<Booking>? tempList = _bookingRepo.ToList();
+        List<Booking>? results = new List<Booking>();
+
+        foreach (Booking booking in tempList)
+        {
+            if (booking.Id != id)
+            {
+                results.Add(booking);
+            }
+        }
+        return results;
+    }
+
+
+    //Filters everyone out with given date
+    public List<Booking> Filter(DateOnly date)
+    {
+        List<Booking>? tempList = _bookingRepo.ToList();
+        List<Booking>? results = new List<Booking>();
+
+        foreach (Booking booking in tempList)
+        {
+            if (booking.Date != date)
+            {
+                results.Add(booking);
+            }
+        }
+        return results;
+    }
+
+
 }
