@@ -1,9 +1,7 @@
-﻿using HSKlib.Interface;
-using HSKlib.Model;
-using HSKlib.Repository;
+﻿using HSKlib.Repository;
 
-IPostRepository blogRepository = new PostRepository();
+PostRepository blogRepository = new PostRepository();
 BoatRepository boatRepository = new BoatRepository();
-IBookingRepository bookingRepository;
-IEventRepository eventRepository;
-IMemberRepository memberRepository = new MemberRepository();
+BookingRepository bookingRepository = new BookingRepository();
+EventRepository eventRepository = new EventRepository();
+MemberRepository memberRepository = new MemberRepository();
