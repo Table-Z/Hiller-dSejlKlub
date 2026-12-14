@@ -2,16 +2,19 @@
 {
     
 }
-.topnav a
-{
+.topnav a {
     float: right;
     color: lightgrey;
     text-align: center;
+    padding: 20px 22px;
+    text-decoration: none;
 }
 header
 {
     background-color: #333333;
     height: 110px;
+    margin: 0;
+    padding: 0;
 }
 .topnav
 {
