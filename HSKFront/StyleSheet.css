@@ -1,0 +1,40 @@
+﻿body 
+{
+    
+}
+.topnav a
+{
+    float: right;
+    color: lightgrey;
+    text-align: center;
+}
+header
+{
+    background-color: #333333;
+    height: 110px;
+}
+.topnav
+{
+    font-family: Arial, Helvetica, sans-serif;
+}
+.topnav h1
+{
+    float: left;
+    font-family: Arial, Arial, Helvetica, sans-serif;
+    color: #6366f1;
+}
+main
+{
+    text-align: center;
+    font-family: Arial, Helvetica, sans-serif;
+
+}
+main h2 
+{
+    color: #6366f1;
+}
+img
+{
+    height: 250px;
+    width: auto;
+}
