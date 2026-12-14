@@ -1,13 +1,11 @@
 ﻿using HSKlib.Interface;
 using HSKlib.Model;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace HSKlib.Repository;
 
 public class EventRepository : IEventRepository
 {
+    //Instance fields
     List<Event> _events = new List<Event>();
 
     public void Add(Event entryEvent)
@@ -27,7 +25,7 @@ public class EventRepository : IEventRepository
         }
     }
 
-    public void Update(int updateEvent, Event newEvent)
+    public Event? Update(int updateEvent, Event newEvent)
     {
         Event? eventToUpdate = null;
         foreach (Event entry in _events)
@@ -42,7 +40,7 @@ public class EventRepository : IEventRepository
             _events.Remove(eventToUpdate);
             _events.Add(newEvent);
         }
-
+        return newEvent;
     }
     public Event? Get(int id)
     {

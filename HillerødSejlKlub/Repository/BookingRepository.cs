@@ -27,18 +27,18 @@ public class BookingRepository : IBookingRepository
         return booking;
     }
 
-        //Gets a booking by Id
-        public Booking Get(int id)
+     //Gets a booking by Id
+    public Booking Get(int id)
+    {
+        foreach (var booking in _bookingRepo)
         {
-            foreach (var booking in _bookingRepo)
-            {
-                if (booking.Id == id) return booking;
-            }
-            return null;
+            if (booking.Id == id) return booking;
         }
+        return null;
+    }
 
 
-        //Gets all bookings
+    //Gets all bookings
     public List<Booking>? GetAll()
     {
         List<Booking>? allBookings = null;
@@ -98,6 +98,4 @@ public class BookingRepository : IBookingRepository
         }
         return results;
     }
-
-
 }

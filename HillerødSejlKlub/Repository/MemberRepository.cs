@@ -5,8 +5,8 @@ namespace HSKlib.Repository;
 
 public class MemberRepository : IMemberRepository
 {
+    //Instance fields
     private Dictionary<int, Member> _memberRepo = new Dictionary<int, Member>();
-
 
     public void Add(Member member)
     {   
@@ -35,8 +35,7 @@ public class MemberRepository : IMemberRepository
             memberToUpdate.COC = member.COC;
         }
         return memberToUpdate;
-    }
-    
+    } 
     
     public Member? Get(int id)
     {
@@ -51,10 +50,7 @@ public class MemberRepository : IMemberRepository
         return _memberRepo.Values.ToList();
     }
 
-    //Search
-    //If a parameter is null, then accept the member.
-    //A property must match the given criteria. Must meet all criteria.
-    //All parameters are optional.
+    //Search for Members based on firstName
     public List<Member>? Search(string firstName)
     {
         List<Member>? tempList = _memberRepo.Values.ToList();
@@ -71,9 +67,7 @@ public class MemberRepository : IMemberRepository
     }
 
 
-    //Filter
-    //A parameter must be provided and a property must not match the given criteria, then accept the member. Must meet all criteria.
-    //All parameters are optional.
+    //Filter for Members based on firstName
     public List<Member>? Filter(string firstName)
     {
         List<Member>? tempList = _memberRepo.Values.ToList();
@@ -88,5 +82,4 @@ public class MemberRepository : IMemberRepository
         }
         return searchList;
     }
-
 }

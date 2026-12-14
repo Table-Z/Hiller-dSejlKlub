@@ -1,14 +1,11 @@
 ﻿using HSKlib.Interface;
 using HSKlib.Model;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel.Design;
-using System.Text;
 
 namespace HSKlib.Repository;
 
 public class PostRepository : IPostRepository
 {
+    //Instance fields
     List<Post> _posts = new List<Post>();
 
     public void Add(Post post)
@@ -28,7 +25,7 @@ public class PostRepository : IPostRepository
         }
     }
 
-    public void Update(int updatePost, Post newPost)
+    public Post? Update(int updatePost, Post newPost)
     {
         Post? postToUpdate = null;
         foreach (Post entry in _posts)
@@ -43,8 +40,9 @@ public class PostRepository : IPostRepository
             _posts.Remove(postToUpdate);
             _posts.Add(newPost);
         }
-
+        return newPost;
     }
+
     public Post? Get(int id)
     {
         Post? postToGet = null;
@@ -68,7 +66,7 @@ public class PostRepository : IPostRepository
                 return post;
             }
        }
-        return null;
+       return null;
     }
     //Gets a post based on if the description contains a specific keyword
     public Post GetByDescription(string searchDescription)

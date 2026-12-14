@@ -134,7 +134,7 @@ namespace HSKTest.RepositoriesTest
             testRepository.Add(testMotor2);
             testRepository.Add(testMotor3);
 
-            List<Boat> tempList = testRepository.Search(false, null, SailBoatType.OptimistJolle, null);
+            List<Boat> tempList = testRepository.Search(SailBoatType.OptimistJolle);
             int actual = tempList.Count;
 
             Assert.AreEqual(expected, actual); 
@@ -152,7 +152,7 @@ namespace HSKTest.RepositoriesTest
             testRepository.Add(testMotor2);
             testRepository.Add(testMotor3);
 
-            List<Boat> tempList = testRepository.Filter(false, null, SailBoatType.OptimistJolle, null);
+            List<Boat> tempList = testRepository.Filter(SailBoatType.OptimistJolle);
             int actual = tempList.Count;
 
             Assert.AreEqual(expected, actual);
