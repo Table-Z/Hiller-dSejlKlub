@@ -68,6 +68,6 @@ public class Post
     //ToString Method
     public override string ToString()
     {
-        return $"Post Id: {Id}\t|Date of creation: {CreationDate}\t|Title: {Title}\t|Description: {Description}\t|Image: {ImagePath}\t";
+        return $"Post ID: {Id}\n|Created: {CreationDate}\n|Title: {Title}\n|Description: {Description}\n|Image: {ImagePath}\n";
     }
 }

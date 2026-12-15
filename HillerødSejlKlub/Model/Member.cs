@@ -118,6 +118,6 @@ public class Member
     //ToString Method
     public override string ToString()
     {
-        return $"Member: {Id}\t{FirstName}\t{LastName}\t{Age}\t{Address}\t{PhoneNo}\t{Mail}\t{COC}";
+        return $"|Member ID: {Id}\n|Name: {FirstName} {LastName}\n|Age: {Age}\n|Adress: {Address}\n|Phone: {PhoneNo}\n|Mail: {Mail}\n|COC: {COC}\n";
     }
 }

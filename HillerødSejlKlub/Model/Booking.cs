@@ -67,6 +67,7 @@ public class Booking
         FromTime = fromTime;
         BookingMember = bookingMember; 
         BookedBoat = bookedBoat;
+        ConfirmBooking();
 
     }
 
@@ -101,6 +102,6 @@ public class Booking
     //ToString method
     public override string ToString()
     {
-        return $"Bookings: {Id}\t{Date}\t{ToTime}\t{FromTime}\t{BookingMember}\t{BookedBoat}";
+        return $"|Booking ID: {Id}\n|Date: {Date}\n|From: {FromTime}\n|To: {ToTime}\n|Booked by: {BookingMember.FirstName} {BookingMember.LastName}\n|Boat: {BookedBoat.Name}\n";
     }
 }

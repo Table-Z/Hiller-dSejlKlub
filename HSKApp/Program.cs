@@ -77,7 +77,7 @@ catch (EventCreationException ex)
     return;
 }
 #endregion
-
+#region PrintAll
 Console.WriteLine("Members:");
 foreach(Member member in memberRepository.GetAll())
 {
@@ -109,3 +109,50 @@ foreach (Event eventEntry in eventRepository.GetAll())
     Console.WriteLine(eventEntry);
 }
 Console.WriteLine();
+#endregion
+#region Search/Filter
+Console.WriteLine("Members found:");
+foreach (Member member in memberRepository.Search("Louise"))
+{
+    Console.WriteLine(member);
+}
+Console.WriteLine();
+
+Console.WriteLine("Post found:");
+foreach (Post post in postRepository.Search("description1"))
+{
+    Console.WriteLine(post);
+}
+Console.WriteLine();
+
+Console.WriteLine("Boats found:");
+foreach (Boat boat in boatRepository.Search(SailBoatType.OptimistJolle))
+{
+    Console.WriteLine(boat);
+}
+Console.WriteLine();
+Console.WriteLine("Booking found:");
+foreach (Booking booking in bookingRepository.Search(0))
+{
+    Console.WriteLine(booking);
+}
+Console.WriteLine();
+#endregion
+#region Repair
+boatRepository.Get(1).AddRepairToBoat("Needs new cylinders");
+boatRepository.Get(2).AddRepairToBoat("Broke the sail");
+boatRepository.Get(2).ChangeRepairStatus(0);
+
+Console.WriteLine("Repair logs for boats");
+foreach (Boat boat in boatRepository.GetAll())
+{
+    Console.WriteLine($"Boat ID: {boat.Id}");
+    boat.GetRepairLog();
+    Console.WriteLine();
+}
+Console.WriteLine("All unavailable boats");
+foreach (Boat boat in boatRepository.IsAvailable(false))
+{
+    Console.WriteLine(boat);
+}
+#endregion
