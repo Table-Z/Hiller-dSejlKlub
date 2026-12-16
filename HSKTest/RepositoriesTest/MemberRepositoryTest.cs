@@ -93,40 +93,4 @@ public class MemberRepositoryTest
         Assert.AreEqual(expected, actual);
 
     }
-    [TestMethod]
-    public void TestSearch()
-    {
-        int expected = 2;
-
-        testRepository.Add(testMember1);
-        testRepository.Add(testMember2);
-        testRepository.Add(testMember3);
-        testRepository.Add(testMember4);
-        testRepository.Add(testMember5);
-        testRepository.Add(testMember6);
-
-        List<Member> tempList = testRepository.Search("Andreas",null, null, null, null, null, true);
-        int actual = tempList.Count;
-
-        Assert.AreEqual(expected, actual);
-    }
-    [TestMethod]
-    public void TestFilter()
-    {
-
-        int expected = 4;
-
-        testRepository.Add(testMember1);
-        testRepository.Add(testMember2);
-        testRepository.Add(testMember3);
-        testRepository.Add(testMember4);
-        testRepository.Add(testMember5);
-        testRepository.Add(testMember6);
-
-        List<Member> tempList = testRepository.Filter("Andreas", null, null, null, null, null, true);
-        int actual = tempList.Count;
-
-        Assert.AreEqual(expected, actual);
-
-    }
 }

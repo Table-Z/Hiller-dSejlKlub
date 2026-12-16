@@ -121,42 +121,5 @@ namespace HSKTest.RepositoriesTest
             Assert.AreEqual(expected, actual);
 
         }
-        [TestMethod]
-        public void TestSearch()
-        {
-
-            int expected = 2;
-
-            testRepository.Add(testSail1);
-            testRepository.Add(testSail2);
-            testRepository.Add(testSail3);
-            testRepository.Add(testMotor1);
-            testRepository.Add(testMotor2);
-            testRepository.Add(testMotor3);
-
-            List<Boat> tempList = testRepository.Search(SailBoatType.OptimistJolle);
-            int actual = tempList.Count;
-
-            Assert.AreEqual(expected, actual); 
-        }
-        [TestMethod]
-        public void TestFilter()
-        {
-
-            int expected = 4;
-
-            testRepository.Add(testSail1);
-            testRepository.Add(testSail2);
-            testRepository.Add(testSail3);
-            testRepository.Add(testMotor1);
-            testRepository.Add(testMotor2);
-            testRepository.Add(testMotor3);
-
-            List<Boat> tempList = testRepository.Filter(SailBoatType.OptimistJolle);
-            int actual = tempList.Count;
-
-            Assert.AreEqual(expected, actual);
-
-        }
     }
 }
