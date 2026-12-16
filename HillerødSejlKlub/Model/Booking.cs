@@ -72,7 +72,6 @@ public class Booking
     }
 
     //Methods
-
     public bool AgeRequirementMet()
     {
         return BookingMember.Age >= BookedBoat.AgeRequirement;
